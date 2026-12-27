@@ -1,21 +1,21 @@
-# Phase 6: prototype status (not final submission)
+# Phase 7: prototype status (not final submission)
 
 | Assignment requirement | Current state |
 |---|---|
 | Four distinct regions in a shared world | Initial layout rendered |
-| Residential interior | Enclosed procedural pineapple with sliding door, furnished living/sleeping/kitchen corners, windows, lamp and TV toggle; additional homes remain exterior-only |
+| Residential interior | Enclosed procedural pineapple with sliding door, furnished living/sleeping/kitchen corners, windows, lamp and TV toggle; additional homes (stone, shell and new teapot) remain exterior-only |
 | Krusty Krab interior | Enclosed barrel roof, procedural sign, dining hall and plaza, service counter, kitchenette, animated refrigerator and interactive grill/register/light |
 | Amusement park and coral | Ferris wheel with seats, fish carousel, swing, plank paths, animated coral flowers and jellyfish; enclosed ticket/control booth with sliding door, desk and screen; pause/resume preserves phase |
 | Harbor | Pier, three submarines, buoys, furnished office, navigable yellow submarine with interior cockpit |
 | Rocket / sine wave | Trajectory implemented and logic tested; rendering smoke-tested |
-| Terrain | Flat procedural sand, peripheral rocks; varied terrain and trenches pending |
+| Terrain | Procedural height field with rolling perimeter and western trench; flat walkable plateau maintained; trench not traversable |
 | Free roam / orbit / driver's seat | All three modes implemented, orbit elevation and zoom added; interactive FreeGLUT runtime not tested |
 | Transparency | Restaurant/home/booth windows, bubbles and cockpit windshield; global transparency sorting pending |
 | Mirrors / reflective surfaces | Planar stencil reflection of the pineapple furniture, floor and door, tested in GLX; full-room reflection and Windows verification pending |
 | Collision | World boundary, restaurant and pineapple wall/door/furniture tests, park ride zones and booth wall/door/desk; other colliders pending |
 | Interactions | Restaurant and pineapple doors, restaurant light/grill/fridge/register, home lamp and TV, launch, secondary light and rides; runtime input tests pending |
-| Lighting | Two directional fixed-function lights, fog and home point light; spotlights pending |
-| Texture / modeling | Procedural sand and geometric objects; additional textures and detailing pending |
+| Lighting | Directional, home/restaurant point and rocket-platform spot lighting; fog |
+| Texture / modeling | Procedural rippled sand, curved paths and decorative geometry; more materials and visual polish pending |
 | OOP | Initial Scene class and State struct; separate zone classes planned |
 | Display lists (optional) | One coral display list |
 | Area-dependent audio (optional) | Pending |
@@ -66,3 +66,9 @@
 - GLX / Mesa 4.5 compatibility (llvmpipe): 21 views rendered without OpenGL errors, including mirror enabled/disabled, windshield and adjusted orbit camera. Compared screenshots visually; reflected actual floor, door and furniture are visible.
 - Added conservative swept rotating-door checks for restaurant and fridge, short walking substeps, additional exterior building/rocket platform/submarine footprints. Collision remains approximate and horizontal; decorative objects and complete moving geometry are not fully modeled.
 - Mirror is restricted to home interior and selected geometry, with fallback surface when stencil unavailable. Cockpit glass is drawn after the environment. Global transparent sorting, lighting realism, visual polish, terrain, optional audio and interactive Windows validation remain pending. No final submission claimed.
+
+## V0.7 verification (Linux)
+- Release CMake build with BB_BUILD_APP=OFF: 7/7 CTest suites passed (114 total checks, 11 new terrain checks).
+- GLX / Mesa 4.5 compatibility (llvmpipe): 24 views rendered with no OpenGL errors, including city overview, teapot and seabed perimeter. Reviewed the screenshots and corrected the teapot facade. All eight changed source/build/test files matched the locally tested Git blob hashes.
+- Terrain varies outside the walking boundary only, to preserve building floor heights and existing collision behavior. Trench is scenery, not a navigable area. Teapot is exterior-only and has a conservative circular collider. Small decorative elements are not all collidable. Spotlight is fixed-function and does not provide cast shadows; realistic water caustics and full material/lighting polish remain pending.
+- FreeGLUT interactive Windows build, audio, final report and video remain pending. User-side CMake was not found in the Windows shell at the last reported build attempt. Local screenshots not yet stored in repository. Instructor approval and disclosure remain necessary.

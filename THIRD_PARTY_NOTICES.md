@@ -20,3 +20,6 @@ AI-assisted educational additions: harbor office, cockpit geometry, submarine mo
 
 ## V0.6
 AI-assisted educational additions: planar mirror using legacy stencil and clipping, cockpit glass, orbital camera controls, swept leaf collision and walking substeps, tests and documentation. No copied external code or imported models. Instructor approval and student-authored implementation remain necessary.
+
+## V0.7
+AI-assisted educational additions: procedural height field and ripple texture, footpaths, teapot landmark, seabed decorations and animated plants, fixed-function spotlight, tests and documentation. No external models or copied code introduced. Instructor approval and student-authored implementation remain necessary.

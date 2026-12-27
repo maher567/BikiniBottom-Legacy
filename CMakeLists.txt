@@ -34,3 +34,7 @@ add_test(NAME harbor_logic COMMAND harbor_tests)
 add_executable(interaction_tests tests/test_interaction.cpp)
 target_include_directories(interaction_tests PRIVATE src)
 add_test(NAME interaction_logic COMMAND interaction_tests)
+
+add_executable(terrain_tests tests/test_terrain.cpp)
+target_include_directories(terrain_tests PRIVATE src)
+add_test(NAME terrain_logic COMMAND terrain_tests)

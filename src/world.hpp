@@ -6,6 +6,7 @@
 #include "park_layout.hpp"
 #include "harbor_layout.hpp"
 #include "interaction.hpp"
+#include "terrain.hpp"
 namespace bb {
 constexpr float pi=3.14159265358979323846f;
 struct Vec { float x=0,y=0,z=0; Vec operator+(Vec b)const{return{x+b.x,y+b.y,z+b.z};} Vec operator-(Vec b)const{return{x-b.x,y-b.y,z-b.z};} Vec operator*(float s)const{return{x*s,y*s,z*s};} };
@@ -17,6 +18,7 @@ inline bool blocked(Vec p,bool doorOpen,bool homeOpen=false,bool parkOpen=false)
  for(Rect r: {Rect{-32,-31.5f,10,25},Rect{-16.5f,-16,10,25},Rect{-32,-16,10,10.5f},Rect{-32,-25.5f,24.5f,25},Rect{-22.5f,-16,24.5f,25}})if(r.contains(p))return true;
  return !doorOpen&&Rect{-25.5f,-22.5f,24.5f,25}.contains(p);}
 inline bool blockedForState(Vec p,const State& s){
+ if(Seabed::teapotBlocked(p.x,p.z))return true;
  if(blocked(p,s.door>.9f,s.homeDoor>.9f,s.parkDoor>.9f))return true;
  if(nearLeaf(p.x,p.z,-25.5f,25,3,s.door*95)||nearLeaf(p.x,p.z,-20.1f,12.25f,2.2f,s.fridge*88))return true;
  if(std::hypot(p.x+18,p.z+30)<4.45f||std::hypot(p.x+10.8f,p.z+20)<3.4f||std::hypot(p.x-31,p.z+1)<3.65f)return true;
