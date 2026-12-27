@@ -38,3 +38,6 @@ AI-assisted educational additions: rocket tracking and launch indicators, regist
 
 ## V1.0-RC3
 AI-assisted educational additions: disk/AABB and height-overlap collision, door closing sweep, scenery colliders and floor sampling, eye-space sorted glass, expanded mirror geometry, procedural wood texture, lighting adjustments, tests and documentation. No copied external source or imported model or texture. Instructor approval and actual student-authored design remain necessary.
+
+## V1.0-RC4
+AI-assisted educational additions: procedural PCM mixer, state-driven sound events, WinMM waveOut streaming and diagnostic, terrain triangle interpolation, trench decoration and colliders, patrol collision guard and tests. No imported recordings or external models. WinMM is a Windows system dependency. Student-authored design and instructor approval remain necessary.

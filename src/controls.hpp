@@ -6,7 +6,7 @@ enum class Command { None, Audio, Quit };
 class Controls {
  std::array<bool,256> held_{};
  bool down(unsigned char k)const{return held_[k];}
- void visit(State& s,Vec p,const char* message){s.camera=1;p.y=1.7f+floorLevel(p.x,p.z);s.player=p;s.yaw=0;s.pitch=0;hint=message;}
+ void visit(State& s,Vec p,const char* message){s.camera=1;p.y=1.7f+walkingFloor(p.x,p.z);s.player=p;s.yaw=0;s.pitch=0;hint=message;}
 public:
  static constexpr unsigned char Up=128,Down=129,Left=130,Right=131;
  const char* hint="1 walk | 2 orbit | 3 drive | 4-7 visit | 8 reset sub";
@@ -15,6 +15,7 @@ public:
  Command set(State& s,unsigned char raw,bool pressed){
   const auto k=normalize(raw);const bool rising=pressed&&!held_[k];held_[k]=pressed;if(!rising)return Command::None;
   switch(k){
+   case '0':visit(s,{-51,1.7f,4},"Trench: W descends along seabed; 4-7 return to city");s.yaw=-pi/2;break;
    case '1':s.camera=1;hint="Walk: WASD or arrows; drag mouse";break;
    case '2':s.camera=2;s.launchView=false;hint="Orbit: drag mouse; +/- zoom";break;
    case '3':s.camera=3;s.driverYaw=s.driverPitch=0;hint="Driver: W/S or arrows, A/D steer, Q/Z depth; 8 reset";break;

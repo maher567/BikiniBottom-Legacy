@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdint>
 #include <vector>
+#include <memory>
 namespace bb {
 enum class AudioZone { Ocean, Homes, Restaurant, Park, Harbor };
 inline AudioZone audioZone(float x,float z,int camera){
@@ -30,11 +31,13 @@ inline std::vector<unsigned char> ambientWave(AudioZone zone){
  for(int i=0;i<n;i++){double t=tau*i/n;double v=.04*std::sin(h*t)+.018*std::sin((h+3)*t)*(.5+.5*std::sin(3*t))+.012*std::sin(2*h*t)*(.5+.5*std::cos(5*t));auto sample=static_cast<std::int16_t>(v*32767);le(static_cast<std::uint16_t>(sample),2);}
  return out;
 }
+struct State;
 class AmbientAudio {
- ZoneSelector selector_;AudioZone playing_=AudioZone::Ocean;bool enabled_=true,running_=false;std::vector<unsigned char> buffer_;
- void stop();
+ struct Impl;std::unique_ptr<Impl> impl_;
 public:
- AmbientAudio()=default;~AmbientAudio();AmbientAudio(const AmbientAudio&)=delete;AmbientAudio& operator=(const AmbientAudio&)=delete;
- void toggle();void update(float x,float z,int camera,float dt);
+ AmbientAudio();~AmbientAudio();AmbientAudio(const AmbientAudio&)=delete;AmbientAudio& operator=(const AmbientAudio&)=delete;
+ void toggle();void update(const State&,float dt);
+ const char* status()const;unsigned error()const;int completed()const;
 };
+int audioDiagnostic();
 }

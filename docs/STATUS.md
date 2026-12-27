@@ -1,4 +1,4 @@
-# V1.0-RC3: release candidate status
+# V1.0-RC4: release candidate status
 
 | Assignment requirement | Current state |
 |---|---|
@@ -105,3 +105,9 @@
 - Glass quad queue transforms panes to eye space and sorts by average depth after opaque scene, with depth writes off. Bubbles and mirror overlays are separate passes; intersecting transparent geometry is not solved exactly. Mirror adds home shell, roof and floor to furniture and door reflection; no recursive mirrors or full optical simulation. Procedural wood texture and modest specular highlights added, with lower ambient/directional intensity.
 - Linux Release: 11/11 CTest suites, 224 named checks total (60 control scenarios and 28 new precision checks). GLX Mesa 4.5 compatibility llvmpipe: 41/41 views, no GL errors. Cached/direct image comparison: changed RGB-channel fraction 0.0000856481 (0.008565%), mean absolute channel difference 0.00368519. Local screenshots inspected. Source/test blob hashes match tested files.
 - Native FreeGLUT application/Win32 input and audio are not validated on Windows by these tests. Final academic requirements and proof of student-authored work remain as before. No final submission claimed.
+
+## V1.0-RC4 verification
+- User reported no audible sound. Previous implementation had only low-level ambient loops and disabled itself on a PlaySound error without visible diagnostics. New independent WinMM waveOut worker uses three 1024-sample synthesis blocks, 22.05 kHz mono synthesis duplicated into 44.1 kHz stereo output, state-driven effects, continuous rocket/engine/grill signals, master mute and output error reporting. No external audio assets. Linux backend remains silent; actual Windows device test and audibility are pending. The exact cause of the original silence is not established.
+- Added western trench walking, exact interpolation on the same triangulated seabed, depth color modulation, anchored rocks and markers with colliders, and bounded patrol-boat movement that pauses before a player overlap and resumes when clear.
+- Linux Release BB_BUILD_APP=OFF: 13/13 suites, 263 named checks (23 new mixer and 16 exploration checks; all 60 prior control and 28 precision checks retained). GLX Mesa 4.5 compatibility llvmpipe: 43/43 views without GL errors; cached/direct comparison changed RGB channel fraction 0.0000856481, mean 0.00368519. Native WinMM/FreeGLUT runtime not tested here; --audio-test is a new user-side diagnostic, not proof of audible output.
+- Collision still uses simplified volumes, audio is synthesized rather than studio recordings, and visual/academic completion remains subject to the manual acceptance and student-authorship requirements. No claim of final academic submission readiness.

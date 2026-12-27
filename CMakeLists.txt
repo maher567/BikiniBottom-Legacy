@@ -61,3 +61,11 @@ add_test(NAME controls_scenarios COMMAND controls_tests)
 add_executable(precision_tests tests/test_precision.cpp)
 target_include_directories(precision_tests PRIVATE src)
 add_test(NAME precision_logic COMMAND precision_tests)
+
+add_executable(mixer_tests tests/test_mixer.cpp)
+target_include_directories(mixer_tests PRIVATE src)
+add_test(NAME mixer_logic COMMAND mixer_tests)
+
+add_executable(exploration_tests tests/test_exploration.cpp)
+target_include_directories(exploration_tests PRIVATE src)
+add_test(NAME exploration_logic COMMAND exploration_tests)

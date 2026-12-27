@@ -18,7 +18,7 @@ void Scene::harbor(const State&s){
  for(int i=0;i<9;i++){float x=10+i*3.3f;tube(x,0,14,.22f,1.7f,.22f,wood);ell(x,1.7f,14,.23f,.12f,.23f,cream);if(i<8&&i!=4)bar({x,1.35f,14},{x+3.3f,1.35f,14},.055f,cream);}
  if(s.camera==3)cockpit(s);else submarine(s.sub.x,s.sub.y,s.sub.z,90-s.sub.yaw*180/pi,gold,s.sub.propeller/180);
  submarine(35,2+.2f*sinf(s.time),27,-40,pink,s.time);submarine(16,2+.18f*sinf(s.time+.8f),37,5,teal,s.time);
- {Vec p=patrol(s.time);Matrix m;tr(p.x,p.y,p.z);rot(cosf(.45f*s.time)>=0?0.f:180.f,0,1,0);ell(0,0,0,.85f,.55f,1.7f,red);box(0,.35f,0,1.25f,.22f,2.0f,cream);box(0,.78f,.3f,.85f,.7f,.8f,blue);pane(0,.84f,.72f,.72f,.45f);bar({0,1.13f,.3f},{0,1.8f,.3f},.045f,steel);ell(0,1.8f,.3f,.12f,.12f,.12f,gold);}
+ {Vec p=patrol(s.patrolTime);Matrix m;tr(p.x,p.y,p.z);rot(cosf(.45f*s.patrolTime)>=0?0.f:180.f,0,1,0);ell(0,0,0,.85f,.55f,1.7f,red);box(0,.35f,0,1.25f,.22f,2.0f,cream);box(0,.78f,.3f,.85f,.7f,.8f,blue);pane(0,.84f,.72f,.72f,.45f);bar({0,1.13f,.3f},{0,1.8f,.3f},.045f,steel);ell(0,1.8f,.3f,.12f,.12f,.12f,gold);}
  for(float x:{11.f,39.f})for(float z:{19.f,39.f}){ell(x,.85f+.15f*sinf(s.time*1.5f+z),z,.55f,.7f,.55f,red);tube(x,1.5f,z,.1f,.6f,.1f,cream);}
  tube(39,0,12,1.5f,5.5f,1.2f,cream);tube(39,5.5f,12,1.65f,.5f,1.65f,blue);tube(39,6,12,1.4f,1.2f,1.4f,teal);tube(39,7.2f,12,1.7f,1.4f,.04f,red);
  // Furnished dock office: entrance on +Z, window panels, desk and charts.
