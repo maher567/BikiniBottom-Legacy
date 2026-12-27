@@ -22,3 +22,7 @@ add_test(NAME home_logic COMMAND home_tests)
 add_executable(restaurant_tests tests/test_restaurant.cpp)
 target_include_directories(restaurant_tests PRIVATE src)
 add_test(NAME restaurant_logic COMMAND restaurant_tests)
+
+add_executable(park_tests tests/test_park.cpp)
+target_include_directories(park_tests PRIVATE src)
+add_test(NAME park_logic COMMAND park_tests)
