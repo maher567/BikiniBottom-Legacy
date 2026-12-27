@@ -8,3 +8,6 @@
 
 ## V0.2
 AI-assisted educational additions: pineapple geometry and interior layout, door animation and interaction, point light, television state, collision rules, tests and documentation. No external models or copied source introduced. Student-authored implementation and instructor acceptance are still necessary.
+
+## V0.3
+AI-assisted educational additions: procedural restaurant architecture, sign lettering, kitchen and dining geometry, interactive appliance and lighting states, collision footprints, tests and documentation. No external models or copied source introduced. Instructor acceptance and student-authored design remain required.
