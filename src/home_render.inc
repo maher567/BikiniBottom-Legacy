@@ -26,11 +26,11 @@ void homeFurniture(const State& s){
  // A point light is enabled while the player occupies the home; lamp visual also tracks switch.
  tube(0,4.82f,0,.05f,.42f,.05f,metal);ell(0,4.54f,0,.46f,.22f,.46f,s.homeLamp?cream:metal);
 }
+void homeShell();
 }
 #include "mirror_render.inc"
 namespace {
-void pineappleHome(const State& s){
- Matrix m;tr(HomeLayout::x,0,HomeLayout::z);
+void homeShell(){
  const float r=HomeLayout::radius;constexpr int N=64;const Color amber{.78f,.36f,.09f}, wall{.99f,.65f,.19f}, pale{1,.82f,.42f}, metal{.19f,.43f,.58f};
  // Floor, doorway threshold, and curved shell with real openings (not a solid sphere).
  tube(0,0,0,r,.16f,r,cream);box(0,.08f,5.15f,2.8f,.16f,1.2f,wood);
@@ -44,9 +44,13 @@ void pineappleHome(const State& s){
  // Curved pineapple crown: upper half of an ellipsoid with eight leaf clusters.
  for(int j=0;j<12;j++){float p=pi*j/24,q=pi*(j+1)/24;color(j%2?gold:wall);glBegin(GL_QUAD_STRIP);for(int i=0;i<=N;i++){float a=2*pi*i/N;for(float t:{p,q}){glNormal3f(cosf(t)*sinf(a),sinf(t),cosf(t)*cosf(a));glVertex3f(r*cosf(t)*sinf(a),5+3.4f*sinf(t),r*cosf(t)*cosf(a));}}glEnd();}
  for(int i=0;i<9;i++){Matrix q;rot(i*40.f,0,1,0);tr(0,8.1f,0);rot(28.f,0,0,1);ell(0,1.65f,0,.48f,2.05f,.32f,leaf);}
- homeDoorGeometry(s);
+}
+void pineappleHome(const State& s){
+ Matrix m;tr(HomeLayout::x,0,HomeLayout::z);
+ const float r=HomeLayout::radius;constexpr int N=64;const Color metal{.19f,.43f,.58f};
+ homeShell();homeDoorGeometry(s);
  homeFurniture(s);homeMirror(s);
  // Windows: frame along each curved opening, then translucent panels.
- for(int k:{7,53}){float a=2*pi*k/N,b=2*pi*(k+4)/N;for(float y:{2.1f,3.5f})bar({r*sinf(a),y,r*cosf(a)},{r*sinf(b),y,r*cosf(b)},.10f,metal);for(float t:{a,b})bar({r*sinf(t),2.1f,r*cosf(t)},{r*sinf(t),3.5f,r*cosf(t)},.10f,metal);glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(0);glColor4f(.28f,.84f,.92f,.32f);glBegin(GL_QUADS);glNormal3f(sinf((a+b)/2),0,cosf((a+b)/2));glVertex3f(r*sinf(a),2.1f,r*cosf(a));glVertex3f(r*sinf(b),2.1f,r*cosf(b));glVertex3f(r*sinf(b),3.5f,r*cosf(b));glVertex3f(r*sinf(a),3.5f,r*cosf(a));glEnd();glDepthMask(1);glDisable(GL_BLEND);}
+ for(int k:{7,53}){float a=2*pi*k/N,b=2*pi*(k+4)/N;for(float y:{2.1f,3.5f})bar({r*sinf(a),y,r*cosf(a)},{r*sinf(b),y,r*cosf(b)},.10f,metal);for(float t:{a,b})bar({r*sinf(t),2.1f,r*cosf(t)},{r*sinf(t),3.5f,r*cosf(t)},.10f,metal);glassQuad({Vec{r*sinf(a),2.1f,r*cosf(a)},Vec{r*sinf(b),2.1f,r*cosf(b)},Vec{r*sinf(b),3.5f,r*cosf(b)},Vec{r*sinf(a),3.5f,r*cosf(a)}},{.28f,.84f,.92f},.32f);}
 }
 }

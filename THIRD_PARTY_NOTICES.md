@@ -35,3 +35,6 @@ AI-assisted educational changes: controller, Windows input adapter, interaction 
 
 ## V1.0-RC2
 AI-assisted educational additions: rocket tracking and launch indicators, register counter and animated drawer, curtains, local point lights, patrol boat, driver mouse look, tests and assignment audit. No external models or copied source. These additions remain subject to instructor approval and student-authored design requirements.
+
+## V1.0-RC3
+AI-assisted educational additions: disk/AABB and height-overlap collision, door closing sweep, scenery colliders and floor sampling, eye-space sorted glass, expanded mirror geometry, procedural wood texture, lighting adjustments, tests and documentation. No copied external source or imported model or texture. Instructor approval and actual student-authored design remain necessary.

@@ -57,3 +57,7 @@ add_test(NAME visual_logic COMMAND visual_tests)
 add_executable(controls_tests tests/test_controls.cpp)
 target_include_directories(controls_tests PRIVATE src)
 add_test(NAME controls_scenarios COMMAND controls_tests)
+
+add_executable(precision_tests tests/test_precision.cpp)
+target_include_directories(precision_tests PRIVATE src)
+add_test(NAME precision_logic COMMAND precision_tests)

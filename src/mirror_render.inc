@@ -13,7 +13,7 @@ void homeMirror(const State& s){
  glDepthMask(1);glDepthFunc(GL_ALWAYS);glDepthRange(1,1);mirrorQuad();glDepthRange(0,1);glDepthFunc(GL_LESS);glColorMask(1,1,1,1);
  glDisable(GL_LIGHTING);glDepthMask(0);color({.32f,.49f,.53f});mirrorQuad();glDepthMask(1);glEnable(GL_LIGHTING);
  const GLdouble clip[]={0,0,-1,-4.05};glClipPlane(GL_CLIP_PLANE0,clip);glEnable(GL_CLIP_PLANE0);
- {Matrix reflected;tr(0,0,-8.10f);sc(1,1,-1);tube(0,0,0,HomeLayout::radius,.16f,HomeLayout::radius,cream);homeFurniture(s);homeDoorGeometry(s);}
+ {Matrix reflected;tr(0,0,-8.10f);sc(1,1,-1);homeShell();homeFurniture(s);homeDoorGeometry(s);}
  glDisable(GL_CLIP_PLANE0);
  glDepthFunc(GL_ALWAYS);glDisable(GL_LIGHTING);glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glColor4f(.47f,.76f,.83f,.20f);mirrorQuad();
  // Store the physical mirror plane depth so later geometry cannot appear behind it.

@@ -6,7 +6,7 @@ enum class Command { None, Audio, Quit };
 class Controls {
  std::array<bool,256> held_{};
  bool down(unsigned char k)const{return held_[k];}
- void visit(State& s,Vec p,const char* message){s.camera=1;s.player=p;s.yaw=0;s.pitch=0;hint=message;}
+ void visit(State& s,Vec p,const char* message){s.camera=1;p.y=1.7f+floorLevel(p.x,p.z);s.player=p;s.yaw=0;s.pitch=0;hint=message;}
 public:
  static constexpr unsigned char Up=128,Down=129,Left=130,Right=131;
  const char* hint="1 walk | 2 orbit | 3 drive | 4-7 visit | 8 reset sub";

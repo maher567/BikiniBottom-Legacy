@@ -1,4 +1,4 @@
-# V1.0-RC2: release candidate status
+# V1.0-RC3: release candidate status
 
 | Assignment requirement | Current state |
 |---|---|
@@ -98,3 +98,10 @@
 - Register now has numeric demo sales display and animated drawer (J, 5 units per accepted transaction; display rolls over at 1000 units); C controls power. U animates restaurant curtains. F controls local illumination in all four interiors. Added autonomous patrol boat and additional vessel motion. Driver seat now accepts bounded mouse look separately from steering.
 - Linux Release CTest: 10/10, 196 accumulated named checks (60 controller checks, 17 added). GLX Mesa compatibility: 41/41 views, no OpenGL errors. Compared views of rocket at 0/4/10 seconds, register, curtains, booth and office illumination, patrol and driver look. Checked source/test blob hashes against locally tested files. These are not a Windows runtime acceptance result. The patrol uses a simple separate path and conservative walking collision; the global collision model remains approximate.
 - Submission remains incomplete: PDF and images from RC1 were local only; report markdown is updated but final PDF, at least ten current images in GitHub, actual <=5 minute demo, dependency distribution/licenses and verified student work allocation require completion. Instructor approval and actual student-authored designs required; never submit this as undisclosed original student work.
+
+## V1.0-RC3 verification
+- Circle-vs-AABB corner checks applied to building walls and furniture layouts. Moving sliding-door collision and swept closing safety added for home and booth. Added street/park lamps, bollards, benches, arch feet, buoys, cargo boxes, rope barriers with opening, and perimeter rocks to walking collision. Eye height follows sampled room floors, paths and pier height. The ground height map is not continuous across floor steps.
+- Harbor navigation now tests vertical overlap with conservative obstacle volumes and prevents descending into pier or parked vessels. Horizontal clearance remains conservative, not a rotated exact submarine mesh. Patrol and other moving objects are not a full rigid-body simulation. Some decorative geometry and transparent surfaces remain approximate.
+- Glass quad queue transforms panes to eye space and sorts by average depth after opaque scene, with depth writes off. Bubbles and mirror overlays are separate passes; intersecting transparent geometry is not solved exactly. Mirror adds home shell, roof and floor to furniture and door reflection; no recursive mirrors or full optical simulation. Procedural wood texture and modest specular highlights added, with lower ambient/directional intensity.
+- Linux Release: 11/11 CTest suites, 224 named checks total (60 control scenarios and 28 new precision checks). GLX Mesa 4.5 compatibility llvmpipe: 41/41 views, no GL errors. Cached/direct image comparison: changed RGB-channel fraction 0.0000856481 (0.008565%), mean absolute channel difference 0.00368519. Local screenshots inspected. Source/test blob hashes match tested files.
+- Native FreeGLUT application/Win32 input and audio are not validated on Windows by these tests. Final academic requirements and proof of student-authored work remain as before. No final submission claimed.
