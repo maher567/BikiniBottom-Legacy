@@ -20,7 +20,7 @@ void Scene::restaurant(const State&s){
  for(int i=0;i<16;i++)box(-31.5f+i,2.4f,10.25f,.98f,4.8f,.5f,i%2?wood:Color{.53f,.28f,.12f});
  for(float x:{-28.75f,-19.25f}){box(x,.6f,24.75f,6.5f,1.2f,.5f,wood);box(x,4.3f,24.75f,6.5f,1,.5f,wood);for(float dx:{-3.1f,0.f,3.1f})box(x+dx,2.6f,24.75f,.18f,2.8f,.32f,brass);}
  box(-24,4.25f,24.75f,3,1.1f,.5f,wood);box(-24,.15f,25.7f,3.3f,.3f,1.3f,wood);
- {Matrix m;tr(-25.5f,.4f,25);rot(-s.door*95,0,1,0);box(1.5f,1.6f,0,3,3.2f,.25f,teal);box(1.5f,2.25f,.14f,1.7f,.85f,.045f,blue);ell(2.65f,1.5f,.2f,.12f,.12f,.12f,gold);}
+ {Matrix m;tr(-25.5f,.4f,25);rot(s.door*95,0,1,0);box(1.5f,1.6f,0,3,3.2f,.25f,teal);box(1.5f,2.25f,.14f,1.7f,.85f,.045f,blue);ell(2.65f,1.5f,.2f,.12f,.12f,.12f,gold);}
  for(int k=0;k<32;k++){float a=k*pi/32,b=(k+1)*pi/32;roofStrip(a,b,10,25,k%2?wood:Color{.49f,.25f,.11f});for(float z:{10.f,25.f}){color(wood);glBegin(GL_TRIANGLES);glNormal3f(0,0,z==25?1:-1);glVertex3f(-24,4.8f,z);glVertex3f(-24+8*cosf(a),4.8f+3.5f*sinf(a),z);glVertex3f(-24+8*cosf(b),4.8f+3.5f*sinf(b),z);glEnd();}}
  for(float z:{10.1f,14.5f,20.5f,25.1f})for(int k=0;k<24;k++){float a=k*pi/24,b=(k+1)*pi/24;bar({-24+8*cosf(a),4.8f+3.5f*sinf(a),z},{-24+8*cosf(b),4.8f+3.5f*sinf(b),z},.16f,brass);}
  restaurantSign();

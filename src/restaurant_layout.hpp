@@ -4,10 +4,10 @@ namespace bb {
 struct RestaurantLayout {
  static constexpr float cx=-24, front=25;
  static bool inside(float x,float z){return x>-31.5f&&x<-16.5f&&z>10.5f&&z<24.5f;}
- static bool nearDoor(float x,float z){return std::hypot(x-cx,z-front)<3.f;}
+ static bool nearDoor(float x,float z){return std::hypot(x-cx,z-front)<4.f;}
  static bool inDoor(float x,float z){return x>-26&&x<-22&&z>24.1f&&z<25.6f;}
  static bool nearGrill(float x,float z){return std::hypot(x+29,z-12)<2.8f;}
- static bool nearFridge(float x,float z){return std::hypot(x+19,z-11.5f)<2.8f;}
+ static bool nearFridge(float x,float z){return std::hypot(x+19,z-11.5f)<3.5f;}
  static bool nearCash(float x,float z){return std::hypot(x+24,z-15)<2.7f;}
  static bool furniture(float x,float z){
   constexpr float r=.35f;

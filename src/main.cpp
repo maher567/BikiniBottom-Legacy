@@ -1,17 +1,57 @@
 #include "scene.hpp"
 #include "audio.hpp"
+#include "controls.hpp"
+#include "control_checks.hpp"
 #include <chrono>
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
+#include <iostream>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 using namespace bb;
-namespace { Scene scene;State state;AmbientAudio audio;bool keys[256]{};int width=1280,height=800,lastX=0,lastY=0;bool drag=false;auto previous=std::chrono::steady_clock::now();
+namespace {
+Scene scene;State state;AmbientAudio audio;Controls controls;
+int width=1280,height=800,lastX=0,lastY=0;bool drag=false;float titleTime=0;
+auto previous=std::chrono::steady_clock::now();
 void display(){scene.draw(state,width,height);glutSwapBuffers();}
 void reshape(int w,int h){width=w;height=h;}
-void key(unsigned char k,int,int){keys[k]=true;switch(k){case '1':state.camera=1;break;case '2':state.camera=2;break;case '3':state.camera=3;break;case 'e':if(state.camera!=1)break;if(HomeLayout::nearDoor(state.player.x,state.player.z))state.homeOpen=!state.homeOpen;else if(ParkLayout::nearDoor(state.player.x,state.player.z))state.parkOpen=!state.parkOpen;else if(RestaurantLayout::nearDoor(state.player.x,state.player.z))state.doorOpen=!state.doorOpen;break;case 'f':if(state.camera==1&&HomeLayout::inside(state.player.x,state.player.z))state.homeLamp=!state.homeLamp;else if(state.camera==1&&RestaurantLayout::inside(state.player.x,state.player.z))state.restaurantLamp=!state.restaurantLamp;break;case 't':if(state.camera==1&&HomeLayout::inside(state.player.x,state.player.z))state.homeTV=!state.homeTV;break;case 'g':if(state.camera==1&&RestaurantLayout::nearGrill(state.player.x,state.player.z))state.grillOn=!state.grillOn;break;case 'h':if(state.camera==1&&RestaurantLayout::nearFridge(state.player.x,state.player.z))state.fridgeOpen=!state.fridgeOpen;break;case 'c':if(state.camera==1&&RestaurantLayout::nearCash(state.player.x,state.player.z))state.cashOn=!state.cashOn;break;case 'v':state.visualEffects=!state.visualEffects;break;case 'b':audio.toggle();break;case 'm':state.mirrorOn=!state.mirrorOn;break;case '+':case '=':state.view.zoom(-8);break;case '-':state.view.zoom(8);break;case 'r':state.launched=true;state.rocketTime=0;break;case 'l':state.lights=!state.lights;break;case 'p':state.ride=!state.ride;break;case 27:glutLeaveMainLoop();break;}}
-void keyup(unsigned char k,int,int){keys[k]=false;}
+void input(unsigned char k,bool down){auto cmd=controls.set(state,k,down);if(cmd==Command::Audio)audio.toggle();if(cmd==Command::Quit)glutLeaveMainLoop();}
+void key(unsigned char k,int,int){if(k<128)input(k,true); }
+void keyup(unsigned char k,int,int){if(k<128)input(k,false); }
+unsigned char specialCode(int k){switch(k){case GLUT_KEY_UP:return Controls::Up;case GLUT_KEY_DOWN:return Controls::Down;case GLUT_KEY_LEFT:return Controls::Left;case GLUT_KEY_RIGHT:return Controls::Right;default:return 0;}}
+void special(int k,int,int){if(auto c=specialCode(k))input(c,true);}
+void specialup(int k,int,int){if(auto c=specialCode(k))input(c,false);}
+void visibility(int visible){if(visible!=GLUT_VISIBLE){controls.clear();drag=false;}}
+#ifdef _WIN32
+void pollWindows(){
+ // Native virtual keys supplement character callbacks for non-Latin keyboard layouts.
+ // Never process keyboard state while another application owns the foreground.
+ DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);
+ if(pid!=GetCurrentProcessId()){controls.clear();drag=false;return;}
+ for(unsigned char k: {'w','a','s','d','q','z','e','f','t','g','h','c','v','b','m','r','l','p'})input(k,(GetAsyncKeyState(k-'a'+'A')&0x8000)!=0);
+ input(Controls::Up,(GetAsyncKeyState(VK_UP)&0x8000)!=0);input(Controls::Down,(GetAsyncKeyState(VK_DOWN)&0x8000)!=0);
+ input(Controls::Left,(GetAsyncKeyState(VK_LEFT)&0x8000)!=0);input(Controls::Right,(GetAsyncKeyState(VK_RIGHT)&0x8000)!=0);
+}
+#endif
 void mouse(int b,int a,int x,int y){if(b==GLUT_LEFT_BUTTON){drag=a==GLUT_DOWN;lastX=x;lastY=y;}}
 void motion(int x,int y){if(!drag)return;float dx=(x-lastX)*.005f,dy=(y-lastY)*.005f;lastX=x;lastY=y;if(state.camera==2)state.view.drag(dx,dy);else if(state.camera==1){state.yaw+=dx;state.pitch=std::clamp(state.pitch-dy,-1.3f,1.3f);}}
-void tick(int){auto now=std::chrono::steady_clock::now();float dt=std::min(.05f,std::chrono::duration<float>(now-previous).count());previous=now;state.update(dt);if(state.camera==1){Vec f=forward(state.yaw),right{cosf(state.yaw),0,sinf(state.yaw)};Vec v{};if(keys['w'])v=v+f;if(keys['s'])v=v-f;if(keys['d'])v=v+right;if(keys['a'])v=v-right;float len=std::hypot(v.x,v.z);if(len>0)v=v*(6*dt/len);walk(state,v);}else if(state.camera==3){state.sub.drive(dt,float(keys['w'])-float(keys['s']),float(keys['d'])-float(keys['a']),float(keys['q'])-float(keys['z']));}else if(state.camera==2){if(keys['a'])state.orbit-=dt;if(keys['d'])state.orbit+=dt;}audio.update(state.player.x,state.player.z,state.camera,dt);glutPostRedisplay();glutTimerFunc(16,tick,0);}
+void tick(int){auto now=std::chrono::steady_clock::now();float dt=std::clamp(std::chrono::duration<float>(now-previous).count(),0.f,.25f);previous=now;
+#ifdef _WIN32
+ pollWindows();
+#endif
+ controls.advance(state,dt);audio.update(state.player.x,state.player.z,state.camera,dt);
+ titleTime+=dt;if(titleTime>=.2f){titleTime=0;char title[256];if(state.camera==3)std::snprintf(title,sizeof title,"Bikini Bottom | DRIVER x %.1f z %.1f depth %.1f speed %.1f | %s",state.sub.x,state.sub.z,state.sub.y,state.sub.speed,controls.hint);else std::snprintf(title,sizeof title,"Bikini Bottom | Mode %d x %.1f z %.1f | %s",state.camera,state.player.x,state.player.z,controls.hint);glutSetWindowTitle(title);}
+ glutPostRedisplay();glutTimerFunc(16,tick,0);}
 }
-int main(int argc,char**argv){bool smoke=argc>1&&std::strcmp(argv[1],"--smoke")==0;if(smoke)argc=1;glutInit(&argc,argv);glutInitDisplayMode(GLUT_DOUBLE|GLUT_RGB|GLUT_DEPTH|GLUT_STENCIL);glutInitContextVersion(2,1);glutInitWindowSize(width,height);glutCreateWindow("Bikini Bottom - Legacy OpenGL | 1 Walk 2 Orbit 3 Driver  R Rocket  E Door");glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE,GLUT_ACTION_GLUTMAINLOOP_RETURNS);scene.init();if(smoke){for(int mode=1;mode<=3;mode++){state.camera=mode;scene.draw(state,width,height);glFinish();if(glGetError()!=GL_NO_ERROR){std::fprintf(stderr,"OpenGL smoke failed in camera %d\n",mode);return 1;}std::printf("Camera %d: OK\n",mode);}return 0;}glutDisplayFunc(display);glutReshapeFunc(reshape);glutKeyboardFunc(key);glutKeyboardUpFunc(keyup);glutMouseFunc(mouse);glutMotionFunc(motion);glutIgnoreKeyRepeat(1);glutTimerFunc(16,tick,0);std::puts("1 Walk, 2 Orbit, 3 Driver (W/S throttle, A/D steer, Q/Z rise/dive); WASD; drag LMB; +/- orbit zoom; M mirror; B audio; V visual effects; E door near restaurant, pineapple or park booth; F zone light; T TV; G grill; H fridge; C cash register; R rocket; L light; P rides; Esc exit.");glutMainLoop();}
+int main(int argc,char**argv){
+ if(argc>1&&std::strcmp(argv[1],"--check-controls")==0)return runControlChecks(std::cout);
+ bool smoke=argc>1&&std::strcmp(argv[1],"--smoke")==0;if(smoke)argc=1;
+ glutInit(&argc,argv);glutInitDisplayMode(GLUT_DOUBLE|GLUT_RGB|GLUT_DEPTH|GLUT_STENCIL);glutInitContextVersion(2,1);glutInitWindowSize(width,height);
+ glutCreateWindow("Bikini Bottom | 1 Walk 2 Orbit 3 Drive | 4 Restaurant 5 Home 6 Park 7 Harbor 8 Reset sub");
+ glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE,GLUT_ACTION_GLUTMAINLOOP_RETURNS);scene.init();
+ if(smoke){for(int mode=1;mode<=3;mode++){state.camera=mode;scene.draw(state,width,height);glFinish();if(glGetError()!=GL_NO_ERROR){std::fprintf(stderr,"OpenGL smoke failed in camera %d\n",mode);return 1;}std::printf("Camera %d: OK\n",mode);}return 0;}
+ glutDisplayFunc(display);glutReshapeFunc(reshape);glutKeyboardFunc(key);glutKeyboardUpFunc(keyup);glutSpecialFunc(special);glutSpecialUpFunc(specialup);glutVisibilityFunc(visibility);glutMouseFunc(mouse);glutMotionFunc(motion);glutIgnoreKeyRepeat(1);
+ previous=std::chrono::steady_clock::now();glutTimerFunc(16,tick,0);
+ std::puts("1 Walk, 2 Orbit, 3 Driver, 4 Restaurant, 5 Pineapple, 6 Park booth, 7 Harbor office, 8 Reset sub. WASD or arrows; Q/Z depth; E door; F light; G grill; H fridge; C register; T TV; M mirror; B audio; V effects; P rides; R rocket; L light; Esc exit.");glutMainLoop();
+}

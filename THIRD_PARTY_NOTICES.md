@@ -29,3 +29,6 @@ AI-assisted educational additions: original procedural ambient tones, zone selec
 
 ## V0.9
 AI-assisted educational additions: procedural backdrop, animated caustic approximation and contact patches, visual function checks and application smoke mode. No imported textures, models or copied source. Instructor approval and student-authored implementation remain necessary.
+
+## V1.0-RC1
+AI-assisted educational changes: controller, Windows input adapter, interaction fixes and tests, documentation and validation script. No external models or copied source added. Academic use requires instructor approval, accurate disclosure and student-authored design. Report draft is not an attestation of student authorship.

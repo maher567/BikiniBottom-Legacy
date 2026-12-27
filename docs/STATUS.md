@@ -1,4 +1,4 @@
-# Phase 9: prototype status (not final submission)
+# V1.0-RC1: release candidate status (not final submission)
 
 | Assignment requirement | Current state |
 |---|---|
@@ -84,3 +84,10 @@
 - GLX / Mesa 4.5 compatibility llvmpipe: 27/27 camera views without GL errors, including identical city viewpoints with visual effects off/on and a street view. Cached/direct RGB comparison remains within the earlier tolerance (0.00868% changed channels, mean absolute difference 0.00305949).
 - Fixed-function screen gradient, animated seabed caustic approximation and contact patches added; no physical refraction or cast shadows. These are optional via V. Visual comparison inspected; geometry and existing behavior preserved.
 - Added --smoke path to FreeGLUT executable to render three camera modes and check GL errors. This path still needs actual Windows build and execution, as does the audio backend. No FPS claim. Full 3D collision, richer art, region-specific class architecture, final screenshots in repository, final report and video remain incomplete. This is an educational prototype, not a verified final submission; instructor approval and student-authored work remain necessary.
+
+## V1.0-RC1 verification
+- User reported that cameras 1–3 changed but submarine movement and restaurant interactions were not working during manual Windows use. The earlier camera smoke did not exercise held input or routes.
+- Fixed case-sensitive keyboard dispatch, added arrow aliases and foreground-only Windows virtual-key polling, rising-edge toggles, bounded time substeps, quick access to the four entrances and reset submarine. Changed restaurant door to swing inward with matching collision angle and widened interaction radii. Batched caustic quad rendering. User-visible position/speed and context hints in the title.
+- Release Linux logic build (BB_BUILD_APP=OFF): 10/10 CTest suites passed, 179 named checks in total, including 43 new end-to-end controller scenarios. They exercise movement from normal entry points, open door, enter dining hall, reach register, walk around counter to kitchen, operate fridge/grill, enter house/booth/office, submarine throttle/reverse/steering/depth, repeated toggles and reset. No direct player positioning in the scenarios except through the same user shortcut commands.
+- GLX Mesa compatibility: 27/27 views rendered with no OpenGL errors; cached/direct image difference remained within tolerance. These tests do not execute the real FreeGLUT keyboard callbacks, Win32 polling or actual audio playback. The exact user-side failure cause is not conclusively reproduced. Windows manual retest and executable --check-controls / --smoke are required before acceptance.
+- Report draft, user guide, demo plan and Windows validation script added. No claim of final academic readiness. Screenshots and final video still need repository upload; instructor approval and independently designed student work are mandatory. No student names or contributions invented.
