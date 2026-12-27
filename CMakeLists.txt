@@ -30,3 +30,7 @@ add_test(NAME park_logic COMMAND park_tests)
 add_executable(harbor_tests tests/test_harbor.cpp)
 target_include_directories(harbor_tests PRIVATE src)
 add_test(NAME harbor_logic COMMAND harbor_tests)
+
+add_executable(interaction_tests tests/test_interaction.cpp)
+target_include_directories(interaction_tests PRIVATE src)
+add_test(NAME interaction_logic COMMAND interaction_tests)

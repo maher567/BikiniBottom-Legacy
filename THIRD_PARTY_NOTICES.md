@@ -17,3 +17,6 @@ AI-assisted educational additions: procedural park paths, wheel, carousel, swing
 
 ## V0.5
 AI-assisted educational additions: harbor office, cockpit geometry, submarine movement, driver view, conservative collision rules, tests, and Windows instructions. No external models or copied code introduced. Instructor approval and student-authored implementation remain necessary.
+
+## V0.6
+AI-assisted educational additions: planar mirror using legacy stencil and clipping, cockpit glass, orbital camera controls, swept leaf collision and walking substeps, tests and documentation. No copied external code or imported models. Instructor approval and student-authored implementation remain necessary.

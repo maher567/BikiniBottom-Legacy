@@ -1,4 +1,4 @@
-# Phase 5: prototype status (not final submission)
+# Phase 6: prototype status (not final submission)
 
 | Assignment requirement | Current state |
 |---|---|
@@ -6,12 +6,12 @@
 | Residential interior | Enclosed procedural pineapple with sliding door, furnished living/sleeping/kitchen corners, windows, lamp and TV toggle; additional homes remain exterior-only |
 | Krusty Krab interior | Enclosed barrel roof, procedural sign, dining hall and plaza, service counter, kitchenette, animated refrigerator and interactive grill/register/light |
 | Amusement park and coral | Ferris wheel with seats, fish carousel, swing, plank paths, animated coral flowers and jellyfish; enclosed ticket/control booth with sliding door, desk and screen; pause/resume preserves phase |
-| Harbor | Pier, three submarines, buoys, control office; actual vehicle steering and interior cabin missing |
+| Harbor | Pier, three submarines, buoys, furnished office, navigable yellow submarine with interior cockpit |
 | Rocket / sine wave | Trajectory implemented and logic tested; rendering smoke-tested |
 | Terrain | Flat procedural sand, peripheral rocks; varied terrain and trenches pending |
-| Free roam / orbit / driver's seat | First two implemented in app code; third is placeholder viewpoint; interactive runtime not tested |
-| Transparency | Restaurant windows and bubbles; sorting and glass refinement pending |
-| Mirrors / reflective surfaces | Pending |
+| Free roam / orbit / driver's seat | All three modes implemented, orbit elevation and zoom added; interactive FreeGLUT runtime not tested |
+| Transparency | Restaurant/home/booth windows, bubbles and cockpit windshield; global transparency sorting pending |
+| Mirrors / reflective surfaces | Planar stencil reflection of the pineapple furniture, floor and door, tested in GLX; full-room reflection and Windows verification pending |
 | Collision | World boundary, restaurant and pineapple wall/door/furniture tests, park ride zones and booth wall/door/desk; other colliders pending |
 | Interactions | Restaurant and pineapple doors, restaurant light/grill/fridge/register, home lamp and TV, launch, secondary light and rides; runtime input tests pending |
 | Lighting | Two directional fixed-function lights, fog and home point light; spotlights pending |
@@ -60,3 +60,9 @@
 - Release CMake with BB_BUILD_APP=OFF: 5/5 CTest suites passed (87 total checks, including 15 harbor checks).
 - GLX / Mesa 4.5 compatibility llvmpipe: 18 views rendered without OpenGL errors, including dock office, harbor and cockpit before/after movement. Visual review performed; previews remain local.
 - FreeGLUT interactive input and Windows build remain untested. Cockpit front viewing aperture is open, not glazed; navigation colliders ignore altitude and do not cover all props. Office entrance has no movable door. Visual polish remains pending. This is not a final submission.
+
+## V0.6 verification (Linux)
+- Release CMake build with BB_BUILD_APP=OFF: 6/6 CTest suites passed (103 total checks, including 16 new interaction checks).
+- GLX / Mesa 4.5 compatibility (llvmpipe): 21 views rendered without OpenGL errors, including mirror enabled/disabled, windshield and adjusted orbit camera. Compared screenshots visually; reflected actual floor, door and furniture are visible.
+- Added conservative swept rotating-door checks for restaurant and fridge, short walking substeps, additional exterior building/rocket platform/submarine footprints. Collision remains approximate and horizontal; decorative objects and complete moving geometry are not fully modeled.
+- Mirror is restricted to home interior and selected geometry, with fallback surface when stencil unavailable. Cockpit glass is drawn after the environment. Global transparent sorting, lighting realism, visual polish, terrain, optional audio and interactive Windows validation remain pending. No final submission claimed.

@@ -4,6 +4,31 @@ void pineappleBand(float a,float b,float y0,float y1,Color c,float r=HomeLayout:
  color(c);glBegin(GL_QUADS);glNormal3f(sinf((a+b)/2),0,cosf((a+b)/2));
  glVertex3f(r*sinf(a),y0,r*cosf(a));glVertex3f(r*sinf(b),y0,r*cosf(b));glVertex3f(r*sinf(b),y1,r*cosf(b));glVertex3f(r*sinf(a),y1,r*cosf(a));glEnd();
 }
+void homeDoorGeometry(const State& s){
+ const Color metal{.19f,.43f,.58f};
+ // Door frame and two sliding leaves retract into the shell.
+ for(float x:{-1.42f,1.42f})box(x,1.65f,4.53f,.22f,3.25f,.28f,metal);
+ box(0,3.24f,4.52f,3.05f,.22f,.28f,metal);
+ for(int sign:{-1,1}){float x=sign*(.68f+1.36f*s.homeDoor);box(x,1.65f,4.47f,1.36f,3.0f,.16f,blue);box(x,2.55f,4.56f,.86f,.56f,.05f,teal);ell(x-sign*.45f,1.5f,4.60f,.10f,.10f,.08f,gold);}
+}
+void homeFurniture(const State& s){
+ const Color metal{.19f,.43f,.58f};
+ // Living room: couch, rug, television console and animated screen.
+ box(-2.52f,.47f,1.15f,1.65f,.62f,2.2f,pink);box(-3.24f,1.06f,1.15f,.22f,1.1f,2.2f,pink);
+ for(float zz:{.17f,2.13f})box(-2.52f,.82f,zz,1.65f,.38f,.22f,purple);
+ for(float zz:{.63f,1.64f})box(-2.53f,.85f,zz,1.2f,.18f,.84f,cream);
+ box(2.45f,.59f,1.6f,1.5f,.85f,1.1f,wood);box(2.45f,1.45f,1.6f,.25f,1.05f,1.2f,road);box(2.29f,1.45f,1.6f,.055f,.78f,.95f,s.homeTV?teal:road);
+ box(0,.17f,1.3f,2.4f,.025f,2.0f,purple);
+ // Bedroom and kitchenette: independently modeled furnishings with shared collision footprints.
+ box(2.4f,.45f,-1.425f,1.7f,.6f,2.55f,wood);box(2.4f,.83f,-1.425f,1.6f,.22f,2.4f,teal);box(2.4f,1.03f,-2.34f,1.25f,.18f,.48f,cream);box(2.4f,.91f,-.88f,1.62f,.12f,1.3f,pink);
+ box(-1.95f,.69f,-2.225f,2.4f,1.05f,1.15f,wood);box(-1.95f,1.24f,-2.225f,2.48f,.14f,1.19f,cream);ell(-2.4f,1.34f,-2.25f,.42f,.12f,.35f,metal);bar({-2.4f,1.3f,-2.65f},{-2.4f,1.76f,-2.65f},.055f,metal);bar({-2.4f,1.76f,-2.65f},{-2.4f,1.76f,-2.38f},.055f,metal);
+ tube(0,.17f,-.4f,.15f,.8f,.15f,wood);tube(0,.97f,-.4f,.65f,.13f,.65f,cream);tube(.18f,1.10f,-.45f,.13f,.28f,.14f,pink);
+ // A point light is enabled while the player occupies the home; lamp visual also tracks switch.
+ tube(0,4.82f,0,.05f,.42f,.05f,metal);ell(0,4.54f,0,.46f,.22f,.46f,s.homeLamp?cream:metal);
+}
+}
+#include "mirror_render.inc"
+namespace {
 void pineappleHome(const State& s){
  Matrix m;tr(HomeLayout::x,0,HomeLayout::z);
  const float r=HomeLayout::radius;constexpr int N=64;const Color amber{.78f,.36f,.09f}, wall{.99f,.65f,.19f}, pale{1,.82f,.42f}, metal{.19f,.43f,.58f};
@@ -19,22 +44,8 @@ void pineappleHome(const State& s){
  // Curved pineapple crown: upper half of an ellipsoid with eight leaf clusters.
  for(int j=0;j<12;j++){float p=pi*j/24,q=pi*(j+1)/24;color(j%2?gold:wall);glBegin(GL_QUAD_STRIP);for(int i=0;i<=N;i++){float a=2*pi*i/N;for(float t:{p,q}){glNormal3f(cosf(t)*sinf(a),sinf(t),cosf(t)*cosf(a));glVertex3f(r*cosf(t)*sinf(a),5+3.4f*sinf(t),r*cosf(t)*cosf(a));}}glEnd();}
  for(int i=0;i<9;i++){Matrix q;rot(i*40.f,0,1,0);tr(0,8.1f,0);rot(28.f,0,0,1);ell(0,1.65f,0,.48f,2.05f,.32f,leaf);}
- // Door frame and two sliding leaves retract into the shell.
- for(float x:{-1.42f,1.42f})box(x,1.65f,4.53f,.22f,3.25f,.28f,metal);
- box(0,3.24f,4.52f,3.05f,.22f,.28f,metal);
- for(int sign:{-1,1}){float x=sign*(.68f+1.36f*s.homeDoor);box(x,1.65f,4.47f,1.36f,3.0f,.16f,blue);box(x,2.55f,4.56f,.86f,.56f,.05f,teal);ell(x-sign*.45f,1.5f,4.60f,.10f,.10f,.08f,gold);}
- // Living room: couch, rug, television console and animated screen.
- box(-2.52f,.47f,1.15f,1.65f,.62f,2.2f,pink);box(-3.24f,1.06f,1.15f,.22f,1.1f,2.2f,pink);
- for(float zz:{.17f,2.13f})box(-2.52f,.82f,zz,1.65f,.38f,.22f,purple);
- for(float zz:{.63f,1.64f})box(-2.53f,.85f,zz,1.2f,.18f,.84f,cream);
- box(2.45f,.59f,1.6f,1.5f,.85f,1.1f,wood);box(2.45f,1.45f,1.6f,.25f,1.05f,1.2f,road);box(2.29f,1.45f,1.6f,.055f,.78f,.95f,s.homeTV?teal:road);
- box(0,.17f,1.3f,2.4f,.025f,2.0f,purple);
- // Bedroom and kitchenette: independently modeled furnishings with shared collision footprints.
- box(2.4f,.45f,-1.425f,1.7f,.6f,2.55f,wood);box(2.4f,.83f,-1.425f,1.6f,.22f,2.4f,teal);box(2.4f,1.03f,-2.34f,1.25f,.18f,.48f,cream);box(2.4f,.91f,-.88f,1.62f,.12f,1.3f,pink);
- box(-1.95f,.69f,-2.225f,2.4f,1.05f,1.15f,wood);box(-1.95f,1.24f,-2.225f,2.48f,.14f,1.19f,cream);ell(-2.4f,1.34f,-2.25f,.42f,.12f,.35f,metal);bar({-2.4f,1.3f,-2.65f},{-2.4f,1.76f,-2.65f},.055f,metal);bar({-2.4f,1.76f,-2.65f},{-2.4f,1.76f,-2.38f},.055f,metal);
- tube(0,.17f,-.4f,.15f,.8f,.15f,wood);tube(0,.97f,-.4f,.65f,.13f,.65f,cream);tube(.18f,1.10f,-.45f,.13f,.28f,.14f,pink);
- // A point light is enabled while the player occupies the home; lamp visual also tracks switch.
- tube(0,4.82f,0,.05f,.42f,.05f,metal);ell(0,4.54f,0,.46f,.22f,.46f,s.homeLamp?cream:metal);
+ homeDoorGeometry(s);
+ homeFurniture(s);homeMirror(s);
  // Windows: frame along each curved opening, then translucent panels.
  for(int k:{7,53}){float a=2*pi*k/N,b=2*pi*(k+4)/N;for(float y:{2.1f,3.5f})bar({r*sinf(a),y,r*cosf(a)},{r*sinf(b),y,r*cosf(b)},.10f,metal);for(float t:{a,b})bar({r*sinf(t),2.1f,r*cosf(t)},{r*sinf(t),3.5f,r*cosf(t)},.10f,metal);glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(0);glColor4f(.28f,.84f,.92f,.32f);glBegin(GL_QUADS);glNormal3f(sinf((a+b)/2),0,cosf((a+b)/2));glVertex3f(r*sinf(a),2.1f,r*cosf(a));glVertex3f(r*sinf(b),2.1f,r*cosf(b));glVertex3f(r*sinf(b),3.5f,r*cosf(b));glVertex3f(r*sinf(a),3.5f,r*cosf(a));glEnd();glDepthMask(1);glDisable(GL_BLEND);}
 }
