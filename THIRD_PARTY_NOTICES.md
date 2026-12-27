@@ -5,3 +5,6 @@
 - External runtime/build dependencies (not vendored here): OpenGL / GLU (system implementations), FreeGLUT (https://github.com/freeglut/freeglut; see the upstream license), CMake (https://cmake.org/). The Linux rendering harness also uses X11 and GLX. Preserve the relevant upstream notices if redistributing any dependency.
 - Concept inspiration: cartoon underwater town shown on page 4 of the course assignment, including pineapple house and Krusty Krab. SpongeBob-related names and visual concepts belong to their respective rights holders; this is an educational prototype, not an official product.
 - The academic assignment prohibits undisclosed ready-made, copied or AI-generated code, and requires students to design and implement the regions themselves. Disclose the AI assistance, ask the instructor whether this starter is permitted, and independently implement and understand the final required designs. Do not submit this prototype as original student work.
+
+## V0.2
+AI-assisted educational additions: pineapple geometry and interior layout, door animation and interaction, point light, television state, collision rules, tests and documentation. No external models or copied source introduced. Student-authored implementation and instructor acceptance are still necessary.

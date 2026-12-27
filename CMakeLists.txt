@@ -14,3 +14,7 @@ enable_testing()
 add_executable(world_tests tests/test_world.cpp)
 target_include_directories(world_tests PRIVATE src)
 add_test(NAME world_logic COMMAND world_tests)
+
+add_executable(home_tests tests/test_home.cpp)
+target_include_directories(home_tests PRIVATE src)
+add_test(NAME home_logic COMMAND home_tests)

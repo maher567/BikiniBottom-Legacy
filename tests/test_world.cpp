@@ -1,4 +1,5 @@
 #include "world.hpp"
+#undef NDEBUG
 #include <cassert>
 #include <iostream>
 using namespace bb;
