@@ -1,4 +1,4 @@
-# Phase 4: prototype status (not final submission)
+# Phase 5: prototype status (not final submission)
 
 | Assignment requirement | Current state |
 |---|---|
@@ -54,3 +54,9 @@
 - Release CMake with BB_BUILD_APP=OFF: 4/4 CTest suites passed (14 world assertions, 18 home checks, 21 restaurant checks, 19 park checks; 72 total).
 - GLX / Mesa 4.5 compatibility (llvmpipe): 14 camera views rendered without OpenGL errors, including wheel, carousel, booth entrance and interior. Visual review identified a plant obscuring the booth entrance; removed it and repeated tests and rendering.
 - Interactive FreeGLUT and Windows build remain untested (missing development headers locally). Binary screenshots remain local. Ride passenger view, exact moving-geometry collision, and decorative collision are not implemented; ride footprint collision is conservative. No claim of final visual quality or submission readiness.
+
+## V0.5 verification (Linux)
+- Harbor: yellow submarine now has throttle, reverse, steering, rise/dive, speed and propeller state, bounded navigation and conservative collision with the pier and two other vessels. Driver camera follows submarine position and heading; cockpit has procedural instrument panel and steering wheel. Furnished dock office and approximate office wall/desk collision added.
+- Release CMake with BB_BUILD_APP=OFF: 5/5 CTest suites passed (87 total checks, including 15 harbor checks).
+- GLX / Mesa 4.5 compatibility llvmpipe: 18 views rendered without OpenGL errors, including dock office, harbor and cockpit before/after movement. Visual review performed; previews remain local.
+- FreeGLUT interactive input and Windows build remain untested. Cockpit front viewing aperture is open, not glazed; navigation colliders ignore altitude and do not cover all props. Office entrance has no movable door. Visual polish remains pending. This is not a final submission.

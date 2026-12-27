@@ -14,3 +14,6 @@ AI-assisted educational additions: procedural restaurant architecture, sign lett
 
 ## V0.4
 AI-assisted educational additions: procedural park paths, wheel, carousel, swing, booth geometry, animated flowers and jellyfish, door safety, ride phase state, collision footprints and tests. No external models or copied code introduced. Instructor approval and student-authored implementation remain necessary.
+
+## V0.5
+AI-assisted educational additions: harbor office, cockpit geometry, submarine movement, driver view, conservative collision rules, tests, and Windows instructions. No external models or copied code introduced. Instructor approval and student-authored implementation remain necessary.
