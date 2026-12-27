@@ -23,3 +23,6 @@ AI-assisted educational additions: planar mirror using legacy stencil and clippi
 
 ## V0.7
 AI-assisted educational additions: procedural height field and ripple texture, footpaths, teapot landmark, seabed decorations and animated plants, fixed-function spotlight, tests and documentation. No external models or copied code introduced. Instructor approval and student-authored implementation remain necessary.
+
+## V0.8
+AI-assisted educational additions: original procedural ambient tones, zone selector and audio controller, Windows system audio integration, static display-list caching, visual regression and audio tests. No imported recordings or copied external code. Windows winmm is a system dependency. Instructor approval and student-authored implementation remain necessary.

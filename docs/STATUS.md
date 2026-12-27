@@ -1,4 +1,4 @@
-# Phase 7: prototype status (not final submission)
+# Phase 8: prototype status (not final submission)
 
 | Assignment requirement | Current state |
 |---|---|
@@ -17,8 +17,8 @@
 | Lighting | Directional, home/restaurant point and rocket-platform spot lighting; fog |
 | Texture / modeling | Procedural rippled sand, curved paths and decorative geometry; more materials and visual polish pending |
 | OOP | Initial Scene class and State struct; separate zone classes planned |
-| Display lists (optional) | One coral display list |
-| Area-dependent audio (optional) | Pending |
+| Display lists (optional) | Active static ground and reef lists with immediate-mode fallback |
+| Area-dependent audio (optional) | Five generated ambient loops, zone selection and mute implemented; Windows playback unverified |
 | Final report / 5-minute demo / 10 screenshots | Pending; three actual preliminary screenshots in the original local archive |
 | Disclosure | THIRD_PARTY_NOTICES.md; generated code not suitable for undisclosed submission |
 
@@ -72,3 +72,9 @@
 - GLX / Mesa 4.5 compatibility (llvmpipe): 24 views rendered with no OpenGL errors, including city overview, teapot and seabed perimeter. Reviewed the screenshots and corrected the teapot facade. All eight changed source/build/test files matched the locally tested Git blob hashes.
 - Terrain varies outside the walking boundary only, to preserve building floor heights and existing collision behavior. Trench is scenery, not a navigable area. Teapot is exterior-only and has a conservative circular collider. Small decorative elements are not all collidable. Spotlight is fixed-function and does not provide cast shadows; realistic water caustics and full material/lighting polish remain pending.
 - FreeGLUT interactive Windows build, audio, final report and video remain pending. User-side CMake was not found in the Windows shell at the last reported build attempt. Local screenshots not yet stored in repository. Instructor approval and disclosure remain necessary.
+
+## V0.8 verification (Linux)
+- Release CMake build with BB_BUILD_APP=OFF: 8/8 CTest suites passed, 129 total checks (15 new audio checks).
+- GLX / Mesa llvmpipe compatibility rendering: 24/24 camera views without OpenGL errors. Cached and direct overview comparison: 375 of 4,320,000 RGB channels differed (0.00868%), mean absolute difference 0.00306 on 0–255 scale, below the regression threshold of 0.1% and mean 0.05. Not a bit-identical result. No FPS claim.
+- Audio synthesis generates deterministic four-second PCM loops; zone selection uses a 0.5-second dwell. Windows PlaySound backend links winmm; Linux backend intentionally silent. No actual Windows playback test in this environment. User reported successful local setup/build workflow; exact Windows test log not supplied.
+- Audio controller and zone selector are encapsulated classes; separate renderer classes for every region remain pending. Full collision, aesthetic polish, final report and demo remain pending. Academic approval and student-authored implementation still required.
