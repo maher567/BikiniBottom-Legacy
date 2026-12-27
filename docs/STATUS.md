@@ -1,4 +1,4 @@
-# Phase 8: prototype status (not final submission)
+# Phase 9: prototype status (not final submission)
 
 | Assignment requirement | Current state |
 |---|---|
@@ -78,3 +78,9 @@
 - GLX / Mesa llvmpipe compatibility rendering: 24/24 camera views without OpenGL errors. Cached and direct overview comparison: 375 of 4,320,000 RGB channels differed (0.00868%), mean absolute difference 0.00306 on 0–255 scale, below the regression threshold of 0.1% and mean 0.05. Not a bit-identical result. No FPS claim.
 - Audio synthesis generates deterministic four-second PCM loops; zone selection uses a 0.5-second dwell. Windows PlaySound backend links winmm; Linux backend intentionally silent. No actual Windows playback test in this environment. User reported successful local setup/build workflow; exact Windows test log not supplied.
 - Audio controller and zone selector are encapsulated classes; separate renderer classes for every region remain pending. Full collision, aesthetic polish, final report and demo remain pending. Academic approval and student-authored implementation still required.
+
+## V0.9 verification (Linux)
+- Release CMake with BB_BUILD_APP=OFF: 9/9 CTest suites passed; 136 accumulated named checks (7 new visual checks, plus a sampled range validation).
+- GLX / Mesa 4.5 compatibility llvmpipe: 27/27 camera views without GL errors, including identical city viewpoints with visual effects off/on and a street view. Cached/direct RGB comparison remains within the earlier tolerance (0.00868% changed channels, mean absolute difference 0.00305949).
+- Fixed-function screen gradient, animated seabed caustic approximation and contact patches added; no physical refraction or cast shadows. These are optional via V. Visual comparison inspected; geometry and existing behavior preserved.
+- Added --smoke path to FreeGLUT executable to render three camera modes and check GL errors. This path still needs actual Windows build and execution, as does the audio backend. No FPS claim. Full 3D collision, richer art, region-specific class architecture, final screenshots in repository, final report and video remain incomplete. This is an educational prototype, not a verified final submission; instructor approval and student-authored work remain necessary.

@@ -49,3 +49,7 @@ if(WIN32)
   target_link_libraries(audio_tests PRIVATE winmm)
 endif()
 add_test(NAME audio_logic COMMAND audio_tests)
+
+add_executable(visual_tests tests/test_visual.cpp)
+target_include_directories(visual_tests PRIVATE src)
+add_test(NAME visual_logic COMMAND visual_tests)

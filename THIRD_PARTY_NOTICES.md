@@ -26,3 +26,6 @@ AI-assisted educational additions: procedural height field and ripple texture, f
 
 ## V0.8
 AI-assisted educational additions: original procedural ambient tones, zone selector and audio controller, Windows system audio integration, static display-list caching, visual regression and audio tests. No imported recordings or copied external code. Windows winmm is a system dependency. Instructor approval and student-authored implementation remain necessary.
+
+## V0.9
+AI-assisted educational additions: procedural backdrop, animated caustic approximation and contact patches, visual function checks and application smoke mode. No imported textures, models or copied source. Instructor approval and student-authored implementation remain necessary.
