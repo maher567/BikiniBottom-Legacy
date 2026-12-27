@@ -1,0 +1,9 @@
+// Linux smoke-test harness using existing GLX runtime, not a dependency of the application.
+#include "scene.hpp"
+#include <X11/Xlib.h>
+#include <X11/Xutil.h>
+#include <iostream>
+#include <fstream>
+#include <vector>
+extern "C" {XVisualInfo* glXChooseVisual(Display*,int,int*);void* glXCreateContext(Display*,XVisualInfo*,void*,int);int glXMakeCurrent(Display*,unsigned long,void*);void glXDestroyContext(Display*,void*);}
+int main(int argc,char**argv){const int w=1440,h=1000;Display*d=XOpenDisplay(nullptr);if(!d){std::cerr<<"No X display\n";return 1;}int attr[]={4,8,8,9,8,10,8,12,24,0};auto*v=glXChooseVisual(d,DefaultScreen(d),attr);if(!v)return 2;XSetWindowAttributes a{};a.colormap=XCreateColormap(d,RootWindow(d,v->screen),v->visual,AllocNone);Window win=XCreateWindow(d,RootWindow(d,v->screen),0,0,w,h,0,v->depth,InputOutput,v->visual,CWColormap,&a);XMapWindow(d,win);XSync(d,False);void*ctx=glXCreateContext(d,v,nullptr,True);if(!ctx||!glXMakeCurrent(d,win,ctx))return 3;std::cout<<"GL_VERSION: "<<glGetString(GL_VERSION)<<"\nGL_RENDERER: "<<glGetString(GL_RENDERER)<<'\n';bb::Scene scene;scene.init();bb::State s;s.time=3;s.orbit=.40f;s.launched=true;s.rocketTime=1.8f;for(int i=0;i<3;i++){if(i==1){s.camera=1;s.player={-24,1.9f,29};s.doorOpen=true;s.door=1;}if(i==2){s.camera=1;s.player={22,3,12};s.yaw=3.14f;}scene.draw(s,w,h);glFinish();auto error=glGetError();if(error){std::cerr<<"GL error "<<error<<'\n';return 4;}std::vector<unsigned char> p(w*h*3);glReadPixels(0,0,w,h,GL_RGB,GL_UNSIGNED_BYTE,p.data());if(glGetError())return 5;std::string path=std::string(argc>1?argv[1]:".")+"/preview-"+std::to_string(i)+".ppm";std::ofstream f(path,std::ios::binary);f<<"P6\n"<<w<<' '<<h<<"\n255\n";for(int j=h-1;j>=0;--j)f.write(reinterpret_cast<char*>(p.data()+j*w*3),w*3);std::cout<<"Rendered camera "<<i<<" without GL errors\n";}glXMakeCurrent(d,0,nullptr);glXDestroyContext(d,ctx);XDestroyWindow(d,win);XCloseDisplay(d);}

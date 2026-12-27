@@ -1,0 +1,7 @@
+# Source and AI disclosures
+
+- The C++ source, procedural texture, project structure, initial scene geometry, tests, and documentation in this initial version were generated with ChatGPT assistance. The screenshots are actual output from the renderer, not AI-generated concept images.
+- No code was copied directly from the previously discussed public GitHub projects; they remain study references only. No complete ready-made buildings or models were imported.
+- External runtime/build dependencies (not vendored here): OpenGL / GLU (system implementations), FreeGLUT (https://github.com/freeglut/freeglut; see the upstream license), CMake (https://cmake.org/). The Linux rendering harness also uses X11 and GLX. Preserve the relevant upstream notices if redistributing any dependency.
+- Concept inspiration: cartoon underwater town shown on page 4 of the course assignment, including pineapple house and Krusty Krab. SpongeBob-related names and visual concepts belong to their respective rights holders; this is an educational prototype, not an official product.
+- The academic assignment prohibits undisclosed ready-made, copied or AI-generated code, and requires students to design and implement the regions themselves. Disclose the AI assistance, ask the instructor whether this starter is permitted, and independently implement and understand the final required designs. Do not submit this prototype as original student work.
