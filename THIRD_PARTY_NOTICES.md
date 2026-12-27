@@ -32,3 +32,6 @@ AI-assisted educational additions: procedural backdrop, animated caustic approxi
 
 ## V1.0-RC1
 AI-assisted educational changes: controller, Windows input adapter, interaction fixes and tests, documentation and validation script. No external models or copied source added. Academic use requires instructor approval, accurate disclosure and student-authored design. Report draft is not an attestation of student authorship.
+
+## V1.0-RC2
+AI-assisted educational additions: rocket tracking and launch indicators, register counter and animated drawer, curtains, local point lights, patrol boat, driver mouse look, tests and assignment audit. No external models or copied source. These additions remain subject to instructor approval and student-authored design requirements.

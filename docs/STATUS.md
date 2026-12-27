@@ -1,4 +1,4 @@
-# V1.0-RC1: release candidate status (not final submission)
+# V1.0-RC2: release candidate status
 
 | Assignment requirement | Current state |
 |---|---|
@@ -91,3 +91,10 @@
 - Release Linux logic build (BB_BUILD_APP=OFF): 10/10 CTest suites passed, 179 named checks in total, including 43 new end-to-end controller scenarios. They exercise movement from normal entry points, open door, enter dining hall, reach register, walk around counter to kitchen, operate fridge/grill, enter house/booth/office, submarine throttle/reverse/steering/depth, repeated toggles and reset. No direct player positioning in the scenarios except through the same user shortcut commands.
 - GLX Mesa compatibility: 27/27 views rendered with no OpenGL errors; cached/direct image difference remained within tolerance. These tests do not execute the real FreeGLUT keyboard callbacks, Win32 polling or actual audio playback. The exact user-side failure cause is not conclusively reproduced. Windows manual retest and executable --check-controls / --smoke are required before acceptance.
 - Report draft, user guide, demo plan and Windows validation script added. No claim of final academic readiness. Screenshots and final video still need repository upload; instructor approval and independently designed student work are mandatory. No student names or contributions invented.
+
+## V1.0-RC2 verification
+- Re-read the original four-page 2026–2027 assignment (cartoon community option). Detailed audit: REQUIREMENTS_AUDIT.md.
+- Rocket rests on platform, climbs sinusoidally for 12 simulated seconds, cannot restart mid-flight, and has tracking orbit view (9), time/altitude title and status lights. R launches; 2 returns to city orbit.
+- Register now has numeric demo sales display and animated drawer (J, 5 units per accepted transaction; display rolls over at 1000 units); C controls power. U animates restaurant curtains. F controls local illumination in all four interiors. Added autonomous patrol boat and additional vessel motion. Driver seat now accepts bounded mouse look separately from steering.
+- Linux Release CTest: 10/10, 196 accumulated named checks (60 controller checks, 17 added). GLX Mesa compatibility: 41/41 views, no OpenGL errors. Compared views of rocket at 0/4/10 seconds, register, curtains, booth and office illumination, patrol and driver look. Checked source/test blob hashes against locally tested files. These are not a Windows runtime acceptance result. The patrol uses a simple separate path and conservative walking collision; the global collision model remains approximate.
+- Submission remains incomplete: PDF and images from RC1 were local only; report markdown is updated but final PDF, at least ten current images in GitHub, actual <=5 minute demo, dependency distribution/licenses and verified student work allocation require completion. Instructor approval and actual student-authored designs required; never submit this as undisclosed original student work.
