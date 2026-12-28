@@ -1,7 +1,7 @@
 // Procedural study of a barrel-shaped cartoon restaurant. No imported models.
 namespace {
 constexpr Color brass{.76f,.55f,.19f}, darkWood{.30f,.16f,.08f}, steel{.56f,.66f,.69f};
-void roofStrip(float a,float b,float z0,float z1,Color c){color(c);glBegin(GL_QUADS);glNormal3f(cosf((a+b)/2),sinf((a+b)/2),0);for(float z:{z0,z1}){float u=z==z0?a:b,v=z==z0?b:a;glVertex3f(-24+8*cosf(u),4.8f+3.5f*sinf(u),z);glVertex3f(-24+8*cosf(v),4.8f+3.5f*sinf(v),z);}glEnd();}
+void roofStrip(float a,float b,float z0,float z1,Color c){color(c);glBegin(GL_QUADS);glNormal3f(cosf((a+b)/2),sinf((a+b)/2),0);for(float z:{z0,z1}){float u=z==z0?a:b,v=z==z0?b:a;glTexCoord2f(u*3,z*.35f);glVertex3f(-24+8*cosf(u),4.8f+3.5f*sinf(u),z);glTexCoord2f(v*3,z*.35f);glVertex3f(-24+8*cosf(v),4.8f+3.5f*sinf(v),z);}glEnd();}
 void restaurantSign(){
  // 5x7 hand-authored bitmap letters extruded as small blocks.
  const char* glyph[]={"10001100101010011000101001001010001","11110100011000111110101001001010001","10001100011000110001100011000101110","01111100001000001110000010000111110","11111001000010000100001000010000100","10001100010101000100001000010000100","01110100011000111111100011000110001","11110100011000111110100011000111110"};
@@ -22,8 +22,10 @@ void Scene::restaurant(const State&s){
  for(float x:{-28.75f,-19.25f}){box(x,.6f,24.75f,6.5f,1.2f,.5f,wood);box(x,4.3f,24.75f,6.5f,1,.5f,wood);for(float dx:{-3.1f,0.f,3.1f})box(x+dx,2.6f,24.75f,.18f,2.8f,.32f,brass);}
  box(-24,4.25f,24.75f,3,1.1f,.5f,wood);box(-24,.15f,25.7f,3.3f,.3f,1.3f,wood);
  {Matrix m;tr(-25.5f,.4f,25);rot(s.door*95,0,1,0);box(1.5f,1.6f,0,3,3.2f,.25f,teal);box(1.5f,2.25f,.14f,1.7f,.85f,.045f,blue);ell(2.65f,1.5f,.2f,.12f,.12f,.12f,gold);}
- for(int k=0;k<32;k++){float a=k*pi/32,b=(k+1)*pi/32;roofStrip(a,b,10,25,k%2?wood:Color{.49f,.25f,.11f});for(float z:{10.f,25.f}){color(wood);glBegin(GL_TRIANGLES);glNormal3f(0,0,z==25?1:-1);glVertex3f(-24,4.8f,z);glVertex3f(-24+8*cosf(a),4.8f+3.5f*sinf(a),z);glVertex3f(-24+8*cosf(b),4.8f+3.5f*sinf(b),z);glEnd();}}
+ for(int k=0;k<32;k++){float a=k*pi/32,b=(k+1)*pi/32;if(grainTexture){glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,grainTexture);}roofStrip(a,b,10,25,k%2?wood:Color{.49f,.25f,.11f});glDisable(GL_TEXTURE_2D);for(float z:{10.f,25.f}){color(wood);glBegin(GL_TRIANGLES);glNormal3f(0,0,z==25?1:-1);glVertex3f(-24,4.8f,z);glVertex3f(-24+8*cosf(a),4.8f+3.5f*sinf(a),z);glVertex3f(-24+8*cosf(b),4.8f+3.5f*sinf(b),z);glEnd();}}
  for(float z:{10.1f,14.5f,20.5f,25.1f})for(int k=0;k<24;k++){float a=k*pi/24,b=(k+1)*pi/24;bar({-24+8*cosf(a),4.8f+3.5f*sinf(a),z},{-24+8*cosf(b),4.8f+3.5f*sinf(b),z},.16f,brass);}
+ // Brass facade trim and baseboard, inside the existing structural envelope.
+ for(float x:{-31.7f,-16.3f}){box(x,.26f,17.5f,.14f,.22f,14.7f,brass);box(x,4.65f,17.5f,.14f,.22f,14.7f,brass);}
  restaurantSign();
  for(int i=0;i<6;i++){float x=-31+i*2.8f;bar({x,8.1f,25.2f},{x,9.2f,25.2f},.045f,steel);box(x+.3f,9.0f,25.2f,.6f,.42f,.045f,i%2?red:teal);}
  // Dining room, service counter and a clear passage on the east side into the kitchen.

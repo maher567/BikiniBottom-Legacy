@@ -1,0 +1,63 @@
+name: V1.0 build and evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'CMakeLists.txt'
+      - 'scripts/collect_evidence.py'
+      - '.github/workflows/final-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglut-dev libglu1-mesa-dev libgl1-mesa-dev libx11-dev xvfb xauth python3-pil python3-markdown weasyprint fonts-noto-core
+      - name: Build and verify
+        run: |
+          cmake -S . -B build-ci -DCMAKE_BUILD_TYPE=Release -DBB_BUILD_APP=ON
+          cmake --build build-ci -j2
+          ctest --test-dir build-ci --output-on-failure
+          ./build-ci/BikiniBottom --check-controls
+          xvfb-run -a ./build-ci/BikiniBottom --smoke
+      - name: Render current views
+        run: |
+          mkdir -p rendered
+          g++ -std=c++17 -O2 -DBB_HEADLESS -Isrc src/scene.cpp tests/render_smoke.cpp -lGL -lGLU -lX11 -o render-smoke
+          xvfb-run -a ./render-smoke rendered
+          python3 scripts/collect_evidence.py --render rendered --out evidence --sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v1-current-evidence
+          path: |
+            evidence/docs/FINAL_REPORT_AR.pdf
+            evidence/screenshots/final/
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build FreeGLUT app
+        shell: pwsh
+        run: |
+          & "$env:VCPKG_INSTALLATION_ROOT/vcpkg.exe" install freeglut:x64-windows
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S . -B build-win -G "Visual Studio 17 2022" -A x64 -DBB_BUILD_APP=ON "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-win --config Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-win -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\build-win\Release\BikiniBottom.exe --check-controls
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v1-windows-build
+          path: build-win/Release/
+          if-no-files-found: error

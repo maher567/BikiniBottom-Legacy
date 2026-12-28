@@ -1,0 +1,171 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [5 0 R 7 0 R 9 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2520 >>
+stream
+0.06 0.25 0.32 rg
+BT /F2 25 Tf 1 0 0 1 44 760 Tm (Underwater Environment) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 736 Tm (BikiniBottom-Legacy | V1.0 technical report | 2026-2027) Tj ET
+0.5 0.7 0.73 RG 44 711 m 551 711 l S
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 699 Tm (Scope and architecture) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 682 Tm (Cartoon underwater community \(assignment option 2\).) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 668 Tm (C++17, fixed-function OpenGL, GLU, FreeGLUT, CMake and WinMM.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 654 Tm (Scene renders; State stores simulation; Controls handles input.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 640 Tm (Layout classes, Submersible and SoundMixer separate concerns.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 613 Tm (Four regions) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 596 Tm (Homes: pineapple interior, furniture, television, mirror, sliding door;) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 582 Tm (rock, shell and teapot exteriors.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 568 Tm (Restaurant: dining hall, plaza, kitchen, register, fridge, curtains.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 554 Tm (Park: Ferris wheel, carousel, swing, coral, ticket booth interior.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 540 Tm (Harbor: dock office, submarines, animated patrol boat and cockpit.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 513 Tm (Environment and interaction) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 496 Tm (Sand, rocks, navigable trench, fog and water color gradation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 482 Tm (Transparent windows, stencil mirror, door and object animation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 468 Tm (Directional, point and spot lights; procedural sand/wood textures.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 454 Tm (Display lists; original PCM ambient and event audio.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 440 Tm (Launch platform: vertical rise with lateral sine-wave trajectory.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 413 Tm (Development process) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 396 Tm (V0.1-V0.9: scene, interiors, cameras, vehicle, reflection, terrain,) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 382 Tm (audio and visual effects. RC1-RC4: control fixes, register and lights,) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 368 Tm (collision, audio streaming and trench exploration. V1.0: city flight,) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 354 Tm (external driver view, roof material and booth trim.) Tj ET
+0.35 0.45 0.48 rg
+BT /F1 9 Tf 1 0 0 1 44 36 Tm (BikiniBottom-Legacy | Technical report | 1 / 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2762 >>
+stream
+0.06 0.25 0.32 rg
+BT /F2 25 Tf 1 0 0 1 44 760 Tm (Algorithms and operation) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 736 Tm (Technical implementation and reproducible verification) Tj ET
+0.5 0.7 0.73 RG 44 711 m 551 711 l S
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 699 Tm (Motion and collision) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 682 Tm (Rocket: x=31+2.5*sin\(1.8*t\), y=0.65+3.5*t, z=-1; t=0..12.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 668 Tm (Movement uses yaw: \(sin\(yaw\),0,-cos\(yaw\)\); bounded time steps.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 654 Tm (Circle/AABB tests, swept doors, terrain triangle interpolation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 640 Tm (V1.0: city-wide flight bounds +/-63, altitude 2.2..24.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 626 Tm (Outside harbor, minimum altitude 6 plus landmark clearance.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 612 Tm (The rocket corridor stays reserved; volumes are conservative.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 585 Tm (Rendering and sound) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 568 Tm (Fixed-function material and light properties; depth-tested glass) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 554 Tm (sorted by eye-space depth. Stencil reflection is room-limited.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 540 Tm (Generated PCM mixed from state events and streamed via waveOut.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 526 Tm (No shaders, imported complete models or external audio recordings.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 499 Tm (Controls) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 482 Tm (1 walk, 2 orbit, 3 driver; 4-7 entrances; 8 reset submarine.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 468 Tm (9 rocket tracking; 0 trench; WASD/arrows move, Q/Z altitude.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 454 Tm (K external driver view; E door, F light, T TV, M mirror.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 440 Tm (C register, J sale, G grill, H fridge, U curtains; R rocket.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 426 Tm (P rides, L extra lighting, V effects, B mute; +/- orbit zoom.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 399 Tm (Build and run) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 382 Tm (git pull origin main) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 368 Tm (cmake --build build-win --config Release) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 354 Tm (ctest --test-dir build-win -C Release --output-on-failure) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 340 Tm (build-win/Release/BikiniBottom.exe --check-controls) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 326 Tm (build-win/Release/BikiniBottom.exe --audio-test) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 312 Tm (build-win/Release/BikiniBottom.exe --smoke) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 298 Tm (build-win/Release/BikiniBottom.exe) Tj ET
+0.35 0.45 0.48 rg
+BT /F1 9 Tf 1 0 0 1 44 36 Tm (BikiniBottom-Legacy | Technical report | 2 / 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2994 >>
+stream
+0.06 0.25 0.32 rg
+BT /F2 25 Tf 1 0 0 1 44 760 Tm (Acceptance and disclosure) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 736 Tm (Evidence status | do not confuse source completion with academic approval) Tj ET
+0.5 0.7 0.73 RG 44 711 m 551 711 l S
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 699 Tm (Verified evidence) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 682 Tm (V1.0: 21 flight checks and 15 targeted harbor checks passed locally.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 668 Tm (Previous RC4 record: 13 suites, 263 checks, 43 rendered views.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 654 Tm (User reported working sound and controls on RC4. New full build,) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 640 Tm (render views, K mode and Windows play test remain unverified.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 626 Tm (CI workflow is supplied to build and collect current evidence.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 599 Tm (Acceptance steps) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 582 Tm (Reset submarine \(8\), hold Q until altitude 20-24, toggle K,) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 568 Tm (turn with A/D and hold W beyond harbor. Test Z near a roof.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 554 Tm (Repeat rocket, sale, lights, doors, audio and all earlier controls.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 540 Tm (Keep current CTest logs, ten or more screenshots and a real demo) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 526 Tm (of at most five minutes. Include dependency licenses as applicable.) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 499 Tm (Student contribution record \(fill with actual work\)) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 482 Tm (Student / ID                    Actual contribution / commit) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 468 Tm (_______________________         __________________________) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 454 Tm (_______________________         __________________________) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 440 Tm (_______________________         __________________________) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 426 Tm (_______________________         __________________________) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 412 Tm (_______________________         __________________________) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 398 Tm (_______________________         __________________________) Tj ET
+0.06 0.35 0.42 rg
+BT /F2 12 Tf 1 0 0 1 44 371 Tm (Academic disclosure) Tj ET
+0.1 0.15 0.18 rg
+BT /F1 10 Tf 1 0 0 1 44 354 Tm (AI-assisted source, geometry, tests and documentation are disclosed) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 340 Tm (in THIRD_PARTY_NOTICES.md. No student names or work are invented.) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 326 Tm (Assignment pages 1-3 require student-built regions and prohibit) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 312 Tm (undisclosed copied or AI-generated work. Obtain instructor approval) Tj ET
+BT /F1 10 Tf 1 0 0 1 44 298 Tm (and complete actual student-authored work before academic submission.) Tj ET
+0.35 0.45 0.48 rg
+BT /F1 9 Tf 1 0 0 1 44 36 Tm (BikiniBottom-Legacy | Technical report | 3 / 3) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000002979 00000 n 
+0000003115 00000 n 
+0000005928 00000 n 
+0000006065 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+9111
+%%EOF

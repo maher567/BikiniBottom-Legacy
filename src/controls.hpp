@@ -18,13 +18,14 @@ public:
    case '0':visit(s,{-51,1.7f,4},"Trench: W descends along seabed; 4-7 return to city");s.yaw=-pi/2;break;
    case '1':s.camera=1;hint="Walk: WASD or arrows; drag mouse";break;
    case '2':s.camera=2;s.launchView=false;hint="Orbit: drag mouse; +/- zoom";break;
-   case '3':s.camera=3;s.driverYaw=s.driverPitch=0;hint="Driver: W/S or arrows, A/D steer, Q/Z depth; 8 reset";break;
+   case '3':s.camera=3;s.chaseView=false;s.driverYaw=s.driverPitch=0;hint="Driver: W/S or arrows, A/D steer, Q/Z depth; 8 reset";break;
    case '4':visit(s,{-24,1.7f,28.2f},"Restaurant: E open door, then W/Up");break;
    case '5':visit(s,{-31,1.7f,-21.4f},"Pineapple: E open door, then W/Up");break;
    case '6':visit(s,{38,1.7f,-14.4f},"Park booth: E open door, then W/Up");break;
    case '7':visit(s,{11,1.7f,11.2f},"Harbor office: W/Up to enter");break;
-   case '8':s.sub=Submersible{};s.camera=3;s.driverYaw=s.driverPitch=0;hint="Submarine reset; W/Up to accelerate";break;
+   case '8':s.sub=Submersible{};s.camera=3;s.chaseView=false;s.driverYaw=s.driverPitch=0;hint="Submarine reset; W/Up to accelerate";break;
    case '9':s.camera=2;s.launchView=true;hint="Rocket tracking view: R launch; 2 city orbit";break;
+   case 'k':if(s.camera==3){s.chaseView=!s.chaseView;hint=s.chaseView?"External driver view (K returns to cockpit)":"Cockpit view";}break;
    case 'e':
     hint="E: approach a door in walk mode";if(s.camera!=1)break;
     if(HomeLayout::nearDoor(s.player.x,s.player.z)){s.homeOpen=!s.homeOpen;hint=s.homeOpen?"Home door opening":"Home door closing";}

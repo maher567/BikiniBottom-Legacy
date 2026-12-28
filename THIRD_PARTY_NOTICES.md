@@ -41,3 +41,6 @@ AI-assisted educational additions: disk/AABB and height-overlap collision, door 
 
 ## V1.0-RC4
 AI-assisted educational additions: procedural PCM mixer, state-driven sound events, WinMM waveOut streaming and diagnostic, terrain triangle interpolation, trench decoration and colliders, patrol collision guard and tests. No imported recordings or external models. WinMM is a Windows system dependency. Student-authored design and instructor approval remain necessary.
+
+## V1.0
+AI-assisted changes: city-wide conservative flight volumes, external driver view, roof texture and facade/booth trim, flight tests, report and CI evidence scripts. No imported complete models or audio. The project remains an AI-assisted educational implementation; disclose it and complete actual student-authored work with instructor approval. The Ubuntu/Windows CI toolchain and Python report tools are build-time dependencies, not runtime game libraries.

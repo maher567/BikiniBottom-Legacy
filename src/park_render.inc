@@ -30,6 +30,8 @@ void Scene::park(const State&s){
  box(38,3.02f,-16.625f,1.8f,.56f,.25f,blue);box(38,.13f,-15.95f,2,.24f,1,wood);
  for(int sign:{-1,1}){float x=38+sign*(.45f+.9f*s.parkDoor);box(x,1.38f,-16.65f,.9f,2.6f,.17f,blue);ell(x-sign*.22f,1.3f,-16.53f,.08f,.08f,.08f,gold);}
  box(37.9f,.9f,-20.5f,3.8f,1.2f,1,wood);box(37.9f,1.56f,-20.5f,3.8f,.14f,1.05f,cream);box(38,1.98f,-20.5f,1.35f,.72f,.25f,blue);box(38,1.98f,-20.34f,1.1f,.48f,.05f,s.ride?leaf:red);for(int i=0;i<4;i++)ell(36.6f+i*.35f,1.68f,-20.15f,.11f,.065f,.11f,i%2?gold:red);
+ // Decorative fascia and roof trim stay within the booth footprint.
+ box(38,3.39f,-16.4f,5.25f,.17f,.18f,blue);for(float x:{35.75f,40.25f})box(x,3.39f,-19,.16f,.17f,5.1f,blue);
  ell(38,3.03f,-19,.30f,.14f,.30f,s.parkLamp?cream:road);
  for(float x:{36.3f,39.7f})pane(x,1.9f,-16.48f,1.45f,1.2f);
 }

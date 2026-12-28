@@ -69,3 +69,7 @@ add_test(NAME mixer_logic COMMAND mixer_tests)
 add_executable(exploration_tests tests/test_exploration.cpp)
 target_include_directories(exploration_tests PRIVATE src)
 add_test(NAME exploration_logic COMMAND exploration_tests)
+
+add_executable(flight_tests tests/test_flight.cpp)
+target_include_directories(flight_tests PRIVATE src)
+add_test(NAME flight_logic COMMAND flight_tests)

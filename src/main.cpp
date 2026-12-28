@@ -29,7 +29,7 @@ void pollWindows(){
  // Never process keyboard state while another application owns the foreground.
  DWORD pid=0;GetWindowThreadProcessId(GetForegroundWindow(),&pid);
  if(pid!=GetCurrentProcessId()){controls.clear();drag=false;return;}
- for(unsigned char k: {'w','a','s','d','q','z','e','f','t','g','h','c','v','b','m','r','l','p','u','j'})input(k,(GetAsyncKeyState(k-'a'+'A')&0x8000)!=0);
+ for(unsigned char k: {'w','a','s','d','q','z','e','f','t','g','h','c','v','b','m','r','l','p','u','j','k'})input(k,(GetAsyncKeyState(k-'a'+'A')&0x8000)!=0);
  input(Controls::Up,(GetAsyncKeyState(VK_UP)&0x8000)!=0);input(Controls::Down,(GetAsyncKeyState(VK_DOWN)&0x8000)!=0);
  input(Controls::Left,(GetAsyncKeyState(VK_LEFT)&0x8000)!=0);input(Controls::Right,(GetAsyncKeyState(VK_RIGHT)&0x8000)!=0);
 }
@@ -41,7 +41,7 @@ void tick(int){auto now=std::chrono::steady_clock::now();float dt=std::clamp(std
  pollWindows();
 #endif
  controls.advance(state,dt);audio.update(state,dt);
- titleTime+=dt;if(titleTime>=.2f){titleTime=0;char title[320];if(state.camera==3)std::snprintf(title,sizeof title,"Bikini Bottom | DRIVER x %.1f z %.1f depth %.1f speed %.1f | %s",state.sub.x,state.sub.z,state.sub.y,state.sub.speed,controls.hint);else if(state.camera==2&&state.launchView)std::snprintf(title,sizeof title,"Bikini Bottom | ROCKET %s t %.1f altitude %.1f | %s",state.launched?"FLIGHT":"READY",state.rocketTime,rocket(state.rocketTime).y,controls.hint);else std::snprintf(title,sizeof title,"Bikini Bottom | Mode %d x %.1f z %.1f | %s",state.camera,state.player.x,state.player.z,controls.hint);std::size_t used=std::strlen(title);std::snprintf(title+used,sizeof title-used," | AUDIO %s (%u)",audio.status(),audio.error());glutSetWindowTitle(title);}
+ titleTime+=dt;if(titleTime>=.2f){titleTime=0;char title[320];if(state.camera==3)std::snprintf(title,sizeof title,"Bikini Bottom | DRIVER x %.1f z %.1f altitude %.1f speed %.1f | %s",state.sub.x,state.sub.z,state.sub.y,state.sub.speed,controls.hint);else if(state.camera==2&&state.launchView)std::snprintf(title,sizeof title,"Bikini Bottom | ROCKET %s t %.1f altitude %.1f | %s",state.launched?"FLIGHT":"READY",state.rocketTime,rocket(state.rocketTime).y,controls.hint);else std::snprintf(title,sizeof title,"Bikini Bottom | Mode %d x %.1f z %.1f | %s",state.camera,state.player.x,state.player.z,controls.hint);std::size_t used=std::strlen(title);std::snprintf(title+used,sizeof title-used," | AUDIO %s (%u)",audio.status(),audio.error());glutSetWindowTitle(title);}
  glutPostRedisplay();glutTimerFunc(16,tick,0);}
 }
 int main(int argc,char**argv){
@@ -54,5 +54,5 @@ int main(int argc,char**argv){
  if(smoke){for(int mode=1;mode<=3;mode++){state.camera=mode;scene.draw(state,width,height);glFinish();if(glGetError()!=GL_NO_ERROR){std::fprintf(stderr,"OpenGL smoke failed in camera %d\n",mode);return 1;}std::printf("Camera %d: OK\n",mode);}return 0;}
  glutDisplayFunc(display);glutReshapeFunc(reshape);glutKeyboardFunc(key);glutKeyboardUpFunc(keyup);glutSpecialFunc(special);glutSpecialUpFunc(specialup);glutVisibilityFunc(visibility);glutMouseFunc(mouse);glutMotionFunc(motion);glutIgnoreKeyRepeat(1);
  previous=std::chrono::steady_clock::now();glutTimerFunc(16,tick,0);
- std::puts("1 Walk, 2 Orbit, 3 Driver, 4 Restaurant, 5 Pineapple, 6 Park booth, 7 Harbor office, 8 Reset sub. WASD or arrows; Q/Z depth; E door; F light; G grill; H fridge; C register power; J demo sale; U curtains; 9 rocket view; 0 trench; T TV; M mirror; B audio; V effects; P rides; R rocket; L light; Esc exit.");glutMainLoop();
+ std::puts("1 Walk, 2 Orbit, 3 Driver, 4 Restaurant, 5 Pineapple, 6 Park booth, 7 Harbor office, 8 Reset sub. WASD or arrows; Q/Z depth; E door; F light; G grill; H fridge; C register power; J demo sale; U curtains; 9 rocket view; K external driver view; 0 trench; T TV; M mirror; B audio; V effects; P rides; R rocket; L light; Esc exit.");glutMainLoop();
 }
