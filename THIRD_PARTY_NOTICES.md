@@ -44,3 +44,6 @@ AI-assisted educational additions: procedural PCM mixer, state-driven sound even
 
 ## V1.0
 AI-assisted changes: city-wide conservative flight volumes, external driver view, roof texture and facade/booth trim, flight tests, report and CI evidence scripts. No imported complete models or audio. The project remains an AI-assisted educational implementation; disclose it and complete actual student-authored work with instructor approval. The Ubuntu/Windows CI toolchain and Python report tools are build-time dependencies, not runtime game libraries.
+
+## Delivery and code guide
+Runtime dependencies: C++ standard library / MSVC runtime, FreeGLUT (window/input), OpenGL (fixed-function rendering), GLU (projection/view), and Windows WinMM (waveOut audio). CMake and vcpkg are build/dependency tools. Python/Pillow/Markdown/WeasyPrint are evidence/report tools. Dependency license notices from the actual vcpkg installation are included by the packaging script. Application-specific geometry, collision, controls, sound synthesis, tests, comments and documentation are AI-assisted; linking external libraries does not turn them into student-authored code. Do not remove or conceal disclosure. No claim is made that code was imported from unrelated GitHub repositories.

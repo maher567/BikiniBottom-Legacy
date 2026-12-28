@@ -7,6 +7,7 @@ on:
       - 'tests/**'
       - 'CMakeLists.txt'
       - 'scripts/collect_evidence.py'
+      - 'scripts/package-windows.ps1'
       - '.github/workflows/final-validation.yml'
   workflow_dispatch:
 permissions:
@@ -41,6 +42,7 @@ jobs:
             evidence/screenshots/final/
           if-no-files-found: error
   windows:
+    needs: linux
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
@@ -60,4 +62,18 @@ jobs:
         with:
           name: v1-windows-build
           path: build-win/Release/
+          if-no-files-found: error
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: v1-current-evidence
+          path: delivery-evidence
+      - name: Assemble delivery ZIP
+        shell: pwsh
+        run: |
+          & ./scripts/package-windows.ps1 -NoBuild -EvidenceDirectory delivery-evidence -OutputDirectory "$env:RUNNER_TEMP/delivery"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v1-delivery
+          path: "${{ runner.temp }}/delivery/*.zip"
           if-no-files-found: error

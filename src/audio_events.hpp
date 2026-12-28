@@ -2,6 +2,7 @@
 #include "world.hpp"
 #include "audio_mixer.hpp"
 namespace bb {
+// [AUDIO_EVENTS] مقارنة الحالة الحالية والسابقة لتوليد مؤثر لكل تغير مرة واحدة.
 class SoundEvents {
  State prev_{};bool ready_=false;float distance_=0;
 public:

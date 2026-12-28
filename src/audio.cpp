@@ -12,6 +12,7 @@
 #include <mmsystem.h>
 #endif
 namespace bb {
+// [AUDIO_ENGINE] خيط مستقل لمزج العينات وإرسالها إلى جهاز Windows.
 struct AmbientAudio::Impl {
  ZoneSelector selector;SoundEvents events;std::atomic<int> zone{0},state{0},blocks{0};std::atomic<unsigned> pending{soundBit(Sound::Ride)},failure{0};std::atomic<bool> muted{false},rocket{false},grill{false},quit{false};std::atomic<float> engine{0};std::thread worker;
  ~Impl(){quit=true;if(worker.joinable())worker.join();}
@@ -21,6 +22,7 @@ struct AmbientAudio::Impl {
 #endif
  }
 #ifdef _WIN32
+ // [AUDIO_OUTPUT] فتح WaveOut وتجديد الحزم المكتملة حتى إنهاء التطبيق.
  void run(){
   WAVEFORMATEX format{};format.wFormatTag=WAVE_FORMAT_PCM;format.nChannels=2;format.nSamplesPerSec=sampleRate*2;format.wBitsPerSample=16;format.nBlockAlign=4;format.nAvgBytesPerSec=sampleRate*8;
   HWAVEOUT device=nullptr;MMRESULT err=waveOutOpen(&device,WAVE_MAPPER,&format,0,0,CALLBACK_NULL);if(err!=MMSYSERR_NOERROR){failure=err;state=-1;return;}
@@ -35,6 +37,7 @@ struct AmbientAudio::Impl {
 AmbientAudio::AmbientAudio():impl_(new Impl){}
 AmbientAudio::~AmbientAudio()=default;
 void AmbientAudio::toggle(){auto& a=*impl_;a.muted=!a.muted.load();if(!a.muted&&a.state<0){if(a.worker.joinable())a.worker.join();a.pending.fetch_or(soundBit(Sound::Ride));a.start();}}
+// [AUDIO_UPDATE] ربط موضع اللاعب وحالة الصاروخ والمحرك والشواية بالصوت.
 void AmbientAudio::update(const State& s,float dt){auto& a=*impl_;a.zone=static_cast<int>(a.selector.update(audioZone(s.player.x,s.player.z,s.camera),dt));a.rocket=s.launched;a.grill=s.grillOn&&s.camera==1&&RestaurantLayout::inside(s.player.x,s.player.z);a.engine=s.camera==3?s.sub.speed:0;a.pending.fetch_or(a.events.observe(s));a.start();}
 const char* AmbientAudio::status()const{
 #ifdef _WIN32

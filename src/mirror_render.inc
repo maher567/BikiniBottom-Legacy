@@ -1,6 +1,7 @@
 // Local planar mirror: reflects the very same furniture geometry, limited by a stencil aperture.
 namespace {
 void mirrorQuad(){glBegin(GL_QUADS);glNormal3f(0,0,1);glVertex3f(-1.5f,.85f,-4.05f);glVertex3f(1.5f,.85f,-4.05f);glVertex3f(1.5f,3.15f,-4.05f);glVertex3f(-1.5f,3.15f,-4.05f);glEnd();}
+// [MIRROR] قناع Stencil، إعادة رسم الأثاث منعكسا، ومستوى القص.
 void homeMirror(const State& s){
  box(0,2.0f,-4.12f,3.24f,2.54f,.12f,wood);
  GLint bits=0;glGetIntegerv(GL_STENCIL_BITS,&bits);

@@ -8,6 +8,7 @@ constexpr int sampleRate=22050;
 enum class Sound { Launch, Return, Door, Sale, Switch, Fridge, Grill, Curtain, Ride, Step, Count };
 constexpr unsigned soundBit(Sound s){return 1u<<static_cast<unsigned>(s);}
 struct MixInput {int zone=0;bool muted=false,rocket=false,grill=false;float engine=0;unsigned events=0;};
+// [SOUND_MIX] توليد أصوات PCM أصلية ومزج الخلفية والمؤثرات بمستوى آمن رقميا.
 class SoundMixer {
  std::array<int,static_cast<unsigned>(Sound::Count)> age_{};
  std::uint32_t rng_=0x12345678u;float noise_=0,phase_=0,frequency_=28,rocketGain_=0,engineGain_=0,grillGain_=0,master_=0;
@@ -17,6 +18,7 @@ class SoundMixer {
  static float ramp(float v,float target,float k){return v+(target-v)*k;}
 public:
  SoundMixer(){age_.fill(-1);}
+ // [SOUND_SYNTH] تعديل ترددات النغمات وشدة المؤثرات وأغلفتها الزمنية هنا.
  void render(std::int16_t* out,int count,MixInput in){
   for(unsigned i=0;i<age_.size();i++)if(in.events&(1u<<i))age_[i]=0;
   constexpr float hz[]={28,45,55,66,24};

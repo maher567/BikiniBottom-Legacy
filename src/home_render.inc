@@ -4,6 +4,7 @@ void pineappleBand(float a,float b,float y0,float y1,Color c,float r=HomeLayout:
  color(c);glBegin(GL_QUADS);glNormal3f(sinf((a+b)/2),0,cosf((a+b)/2));
  glVertex3f(r*sinf(a),y0,r*cosf(a));glVertex3f(r*sinf(b),y0,r*cosf(b));glVertex3f(r*sinf(b),y1,r*cosf(b));glVertex3f(r*sinf(a),y1,r*cosf(a));glEnd();
 }
+// [HOME_DOOR] موضع الباب وأبعاده؛ s.homeDoor نسبة الفتح من صفر إلى واحد.
 void homeDoorGeometry(const State& s){
  const Color metal{.19f,.43f,.58f};
  // Door frame and two sliding leaves retract into the shell.
@@ -11,6 +12,7 @@ void homeDoorGeometry(const State& s){
  box(0,3.24f,4.52f,3.05f,.22f,.28f,metal);
  for(int sign:{-1,1}){float x=sign*(.68f+1.36f*s.homeDoor);box(x,1.65f,4.47f,1.36f,3.0f,.16f,blue);box(x,2.55f,4.56f,.86f,.56f,.05f,teal);ell(x-sign*.45f,1.5f,4.60f,.10f,.10f,.08f,gold);}
 }
+// [HOME_INTERIOR] ترتيب الأثاث والتلفاز والمطبخ والمصباح.
 void homeFurniture(const State& s){
  const Color metal{.19f,.43f,.58f};
  // Living room: couch, rug, television console and animated screen.
@@ -30,6 +32,7 @@ void homeShell();
 }
 #include "mirror_render.inc"
 namespace {
+// [HOME_SHAPE] جدار الأناناس وفتحات النوافذ والسقف والأوراق.
 void homeShell(){
  const float r=HomeLayout::radius;constexpr int N=64;const Color amber{.78f,.36f,.09f}, wall{.99f,.65f,.19f}, pale{1,.82f,.42f}, metal{.19f,.43f,.58f};
  // Floor, doorway threshold, and curved shell with real openings (not a solid sphere).

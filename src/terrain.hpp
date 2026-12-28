@@ -7,6 +7,7 @@ inline constexpr TrenchRock trenchRocks[]={{-53,7.5f,1.1f},{-56,1.8f,.9f},{-59,7
 struct Seabed {
  static constexpr float extent=68.f;
  static float smooth(float v){v=std::clamp(v,0.f,1.f);return v*v*(3-2*v);}
+ // [TERRAIN_HEIGHT] ارتفاع الرمل والخندق من دالة رياضية.
  static float height(float x,float z){
   // All existing walkable areas, roads and buildings keep their original level.
   float edge=smooth((std::max(std::abs(x),std::abs(z))-46.f)/8.f);
@@ -14,6 +15,7 @@ struct Seabed {
   return -.06f+edge*(1.5f*std::sin(x*.20f)*std::cos(z*.17f)+.65f*std::cos(z*.42f)-8.5f*trench);
  }
  // Interpolate exactly on the rendered 2-unit triangle grid.
+ // [TERRAIN_SAMPLE] استيفاء ارتفاع اللاعب بين رؤوس مثلثات التضاريس.
  static float meshHeight(float x,float z){
   x=std::clamp(x,-extent,extent);z=std::clamp(z,-extent,extent);
   float x0=std::min(66.f,2*std::floor(x/2)),z0=std::min(66.f,2*std::floor(z/2)),u=(x-x0)/2,v=(z-z0)/2;

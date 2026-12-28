@@ -1,5 +1,6 @@
 // Procedural harbor and driver's cockpit; legacy geometry only.
 namespace {
+// [COCKPIT] المقصورة والعدادات؛ تحول إلى موضع الغواصة واتجاهها.
 void cockpit(const State& s){Matrix m;tr(s.sub.x,s.sub.y,s.sub.z);rot(90-s.sub.yaw*180/pi,0,1,0);
  // Open viewing aperture: frame, lower hull, console and instrument panel.
  box(0,-1,0,3.9f,.22f,2.15f,gold);box(-1.8f,0,0,.22f,2.1f,2.1f,blue);box(0,1.13f,0,3.9f,.18f,2.15f,gold);
@@ -11,6 +12,7 @@ void cockpit(const State& s){Matrix m;tr(s.sub.x,s.sub.y,s.sub.z);rot(90-s.sub.y
  for(int i=0;i<5;i++)ell(1.27f,-.35f,-.6f+i*.3f,.045f,.055f,.055f,i%2?red:leaf);
 }
 }
+// [HARBOR_DRAW] الأرصفة والغواصات والقارب والعوامات والمكتب.
 void Scene::harbor(const State&s){
  box(25,.05f,26,42,.18f,34,{.18f,.61f,.65f});
  for(int j=0;j<24;j++)box(10+j*1.2f,.5f,12,1.14f,.6f,4,j%2?wood:Color{.54f,.32f,.15f});

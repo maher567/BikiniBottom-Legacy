@@ -3,6 +3,7 @@
 #include <cmath>
 namespace bb {
 // A circular player footprint, not an inflated square at corners.
+// [DISK_BOX] أقرب نقطة في المستطيل؛ الاصطدام عندما تكون المسافة أقل من نصف القطر.
 inline bool diskBox(float x,float z,float r,float x0,float x1,float z0,float z1){
  float dx=x-std::clamp(x,x0,x1),dz=z-std::clamp(z,z0,z1);return dx*dx+dz*dz<r*r;
 }
@@ -15,10 +16,12 @@ inline bool slidingLeaves(float x,float z,float cx,float cz,float halfWidth,floa
 inline bool closingSweep(float x,float z,float cx,float cz,float halfWidth,float travel,float from,float to,float depth){
  for(int sign:{-1,1}){float a=cx+sign*(halfWidth+travel*from),b=cx+sign*(halfWidth+travel*to);if(diskBox(x,z,.35f,std::min(a,b)-halfWidth,std::max(a,b)+halfWidth,cz-depth/2,cz+depth/2))return true;}return false;
 }
+// [SAFE_SLIDE] يمنع إغلاق الباب المنزلق إذا اعترض اللاعب طريق اللوح.
 inline float safeSlide(float value,bool& open,float dt,float x,float z,float cx,float cz,float halfWidth,float travel,float depth){
  float next=std::clamp(value+(open?1.f:-1.f)*dt*2,0.f,1.f);
  if(next<value&&closingSweep(x,z,cx,cz,halfWidth,travel,value,next,depth)){open=true;return value;}return next;
 }
+// [SCENERY_COLLISION] إحداثيات عوائق الزينة والأرصفة والحبال.
 inline bool sceneryBlocked(float x,float z){
  auto round=[&](float a,float b,float r){return disks(x,z,.35f,a,b,r);};
  auto rect=[&](float a,float b,float c,float d){return diskBox(x,z,.35f,a,b,c,d);};
@@ -34,6 +37,7 @@ inline bool sceneryBlocked(float x,float z){
  for(int i=0;i<32;i++){float a=i*6.28318530718f/32;if(round(48*std::cos(a),48*std::sin(a),2.1f))return true;}
  return false;
 }
+// [FLOOR] ارتفاعات أرضيات الغرف والأرصفة والطرق.
 inline float floorLevel(float x,float z){
  if(x>-32&&x<-16&&z>10&&z<25)return .4f;
  if(std::hypot(x+31,z+28)<4.7f)return .16f;

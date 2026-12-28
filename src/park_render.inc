@@ -16,14 +16,18 @@ void Scene::park(const State&s){
  for(int i=0;i<16;i++){float a=i*pi/16,b=(i+1)*pi/16;bar({7+2.3f*cosf(a),2.3f*sinf(a)+.7f,-12},{7+2.3f*cosf(b),2.3f*sinf(b)+.7f,-12},.35f,pink);}for(float x:{4.7f,9.3f})tube(x,0,-12,.42f,.8f,.34f,pink);
  for(int i=0;i<7;i++){float a=i*2.4f;parkJelly(13+i*3.3f,6+.8f*sinf(s.time+i),-34+1.7f*sinf(a+s.time*.4f),s.time,i);}
  parkBench(12,-9);parkBench(29,-9);
+ // [WHEEL] سرعة دوران العجلة 0.45 راديان/ث وفق ridePhase.
  // Ferris wheel: phase is integrated by State so stopping never resets the angle.
  {Matrix m;tr(25,9,-26);for(float zz:{-.65f,.65f}){ring(0,0,zz,7,.23f,purple);bar({-4,-8.7f,zz},{0,0,zz},.34f,blue);bar({4,-8.7f,zz},{0,0,zz},.34f,blue);}bar({0,0,-1.1f},{0,0,1.1f},.35f,steel);
  for(int i=0;i<8;i++){float t=s.ridePhase*.45f+i*pi/4;Vec p{7*cosf(t),7*sinf(t),0};for(float zz:{-.65f,.65f})bar({0,0,zz},{p.x,p.y,zz},.12f,cream);bar({p.x,p.y,-.9f},{p.x,p.y,.9f},.10f,wood);bar({p.x,p.y,0},{p.x,p.y-.6f,0},.08f,wood);box(p.x,p.y-.85f,0,1.45f,.22f,1.25f,i%2?gold:pink);box(p.x,p.y-.42f,-.5f,1.45f,.75f,.18f,teal);for(float dx:{-.64f,.64f})box(p.x+dx,p.y-.48f,0,.17f,.65f,1.25f,i%2?gold:pink);}}
+ // [CAROUSEL] دوران الدوارة حول محور Y وسرعة 28 درجة/ث.
  // Carousel with fish-shaped seats and striped canopy.
  {Matrix m;tr(12,0,-19);tube(0,.1f,0,3,.5f,3,blue);tube(0,.5f,0,.25f,4,.25f,wood);rot(s.ridePhase*28,0,1,0);for(int i=0;i<12;i++){float a=i*pi/6,b=(i+1)*pi/6;color(i%2?pink:cream);glBegin(GL_TRIANGLES);glNormal3f(0,1,0);glVertex3f(0,5.8f,0);glVertex3f(3*cosf(a),4.5f,3*sinf(a));glVertex3f(3*cosf(b),4.5f,3*sinf(b));glEnd();}for(int i=0;i<6;i++){float t=i*pi/3,x=2*cosf(t),z=2*sinf(t);bar({x,.7f,z},{x,4.5f,z},.07f,cream);fish(x,1.25f+.25f*sinf(s.ridePhase*2+i),z,-t*180/pi,i%2?teal:gold);}}
+ // [SWING] زاوية الأرجوحة جيبية بسعة 25 درجة.
  // Swing: fixed A-frame with a moving seat, visually separate from walkways.
  for(float x:{32.4f,37.6f}){bar({x,.2f,-35.8f},{x,4.5f,-33.5f},.16f,blue);bar({x,.2f,-31.2f},{x,4.5f,-33.5f},.16f,blue);}bar({32.4f,4.5f,-33.5f},{37.6f,4.5f,-33.5f},.22f,gold);
  {Matrix m;tr(35,4.5f,-33.5f);rot(25*sinf(s.ridePhase*1.6f),1,0,0);for(float x:{-.8f,.8f})bar({x,0,0},{x,-3.1f,0},.045f,wood);box(0,-3.1f,0,1.9f,.18f,.85f,pink);}
+ // [BOOTH] الكشك وأبوابه ومكتب التحكم ومصباحه.
  // Ticket/control booth: real shell, openable sliding entrance, furnished interior.
  box(38,.2f,-19,5,.4f,5,cream);box(35.625f,1.65f,-19,.25f,3.3f,5,teal);box(40.375f,1.65f,-19,.25f,3.3f,5,teal);box(38,1.65f,-21.375f,5,3.3f,.25f,teal);box(38,3.4f,-19,5.4f,.35f,5.4f,gold);
  for(float x:{36.3f,39.7f}){box(x,.65f,-16.625f,1.6f,1.3f,.25f,teal);box(x,2.9f,-16.625f,1.6f,.8f,.25f,teal);}

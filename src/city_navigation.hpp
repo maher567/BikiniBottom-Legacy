@@ -3,6 +3,8 @@
 namespace bb {
 struct AirVolume {float x0,x1,z0,z1,top;};
 // Conservative envelopes around landmarks, not a triangle-mesh rigid body solver.
+// [AIR_VOLUMES] مستطيلات أفقية وارتفاعات حماية تقريبية للمعالم.
+// عند تعديل حجم مبنى يجب تحديث صندوقه هنا أيضا.
 inline constexpr AirVolume cityVolumes[]={
  {-36.5f,-25.5f,-33.5f,-22.f,12.f}, // pineapple crown
  {-22.5f,-13.5f,-34.5f,-25.5f,6.f}, // rock and antenna
@@ -17,6 +19,7 @@ inline constexpr AirVolume cityVolumes[]={
  {8.3f,13.7f,5.6f,10.f,4.f}, // office
  {37.1f,40.9f,10.1f,13.9f,8.7f} // lighthouse
 };
+// [AIR_COLLISION] يمنع دخول ممر الصاروخ أو اختراق المباني عند التحليق المنخفض.
 inline bool cityFlightClear(float x,float z,float y){
  // The rocket corridor is reserved for its full launch trajectory.
  if(diskBox(x,z,2.7f,27.5f,34.5f,-2.5f,.5f))return false;
